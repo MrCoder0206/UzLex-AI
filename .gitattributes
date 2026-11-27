@@ -1,0 +1,6 @@
+# Keep Windows Gradle wrapper line endings consistent across checkouts.
+*.bat text eol=crlf
+*.bat whitespace=cr-at-eol
+
+# The protected specification uses Markdown hard line breaks intentionally.
+UzLexAI_TZ.md whitespace=-blank-at-eol

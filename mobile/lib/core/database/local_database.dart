@@ -12,7 +12,7 @@ class LocalDatabase {
        _databasesPathProvider = databasesPathProvider ?? getDatabasesPath,
        _databasePath = databasePath;
 
-  static const schemaVersion = 2;
+  static const schemaVersion = 3;
 
   final DatabaseFactory _factory;
   final Future<String> Function() _databasesPathProvider;
@@ -35,6 +35,7 @@ class LocalDatabase {
         onCreate: (db, version) async {
           await _createCoreTables(db);
           await _createMetadataTables(db);
+          await _createAssistantTables(db);
         },
         onUpgrade: _upgrade,
         onDowngrade: (db, oldVersion, newVersion) async {
@@ -58,6 +59,9 @@ class LocalDatabase {
       if (!await _hasTable(db, 'preamble')) {
         await _createMetadataTables(db);
       }
+    }
+    if (oldVersion < 3) {
+      await _createAssistantTables(db);
     }
   }
 
@@ -151,6 +155,50 @@ class LocalDatabase {
         value TEXT NOT NULL
       )
     ''');
+  }
+
+  Future<void> _createAssistantTables(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS saved_answers (
+        id TEXT PRIMARY KEY,
+        question TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        sources_json TEXT NOT NULL,
+        content_key TEXT NOT NULL UNIQUE,
+        created_at TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS conversations (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS messages (
+        id TEXT PRIMARY KEY,
+        conversation_id TEXT NOT NULL,
+        role TEXT NOT NULL,
+        text TEXT NOT NULL,
+        sources_json TEXT NOT NULL,
+        confidence REAL,
+        model TEXT,
+        request_id TEXT,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+      )
+    ''');
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_saved_answers_created_at ON saved_answers(created_at DESC)',
+    );
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_conversations_updated_at ON conversations(updated_at DESC)',
+    );
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_messages_conv_created ON messages(conversation_id, created_at ASC)',
+    );
   }
 
   Future<void> close() async {

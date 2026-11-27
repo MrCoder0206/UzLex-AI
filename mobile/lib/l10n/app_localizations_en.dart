@@ -329,4 +329,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedPersistently => 'Saved articles remain on this device.';
+
+  @override
+  String get assistantLoading => 'Preparing answer…';
+
+  @override
+  String get assistantErrorTitle => 'Error getting answer';
+
+  @override
+  String get errorNetwork =>
+      'Please check your internet connection and try again.';
+
+  @override
+  String get errorServerUnavailable =>
+      'Unable to connect to the server. Please try again later.';
+
+  @override
+  String get errorTimeout => 'Request timed out. Please try again.';
+
+  @override
+  String get errorValidation =>
+      'Invalid or too long question. Please check your text.';
+
+  @override
+  String get errorRateLimit => 'Rate limit exceeded. Please try again shortly.';
+
+  @override
+  String get errorUpstream =>
+      'AI service is temporarily unavailable. Please try again later.';
+
+  @override
+  String get errorNotConfigured => 'AI service is not configured yet.';
+
+  @override
+  String get errorUpstreamTimeout =>
+      'AI server timed out waiting for a response.';
+
+  @override
+  String get errorInvalidResponse =>
+      'Received an invalid response from the server.';
+
+  @override
+  String get errorUnknown => 'An unexpected error occurred. Please try again.';
+
+  @override
+  String get openArticle => 'Open article';
+
+  @override
+  String get copiedMessage => 'Answer copied';
+
+  @override
+  String get chatAiNotice =>
+      'Answers are based on Constitution articles and are not official legal advice.';
+
+  @override
+  String get saveAnswer => 'Save answer';
+
+  @override
+  String get answerSaved => 'Answer saved';
+
+  @override
+  String get answerAlreadySaved => 'This answer is already saved';
+
+  @override
+  String get deleteSavedAnswer => 'Delete saved answer';
+
+  @override
+  String get newChat => 'New chat';
+
+  @override
+  String get deleteConversation => 'Delete conversation';
+
+  @override
+  String get deleteConversationTitle => 'Delete conversation?';
+
+  @override
+  String get deleteConversationBody =>
+      'This conversation and all its messages will be deleted from this device.';
+
+  @override
+  String messageCountLabel(Object count) {
+    return '$count messages';
+  }
+
+  @override
+  String get questionLabel => 'Question';
+
+  @override
+  String get settingsSavedNotice =>
+      'Settings are saved persistently on this device.';
+
+  @override
+  String get questionTooLong =>
+      'Question is too long (maximum 2000 characters).';
 }

@@ -328,4 +328,98 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savedPersistently => 'Сохранённые статьи остаются на устройстве.';
+
+  @override
+  String get assistantLoading => 'Подготовка ответа…';
+
+  @override
+  String get assistantErrorTitle => 'Ошибка при получении ответа';
+
+  @override
+  String get errorNetwork =>
+      'Проверьте подключение к интернету и повторите попытку.';
+
+  @override
+  String get errorServerUnavailable =>
+      'Не удалось подключиться к серверу. Попробуйте позже.';
+
+  @override
+  String get errorTimeout =>
+      'Время ожидания запроса истекло. Повторите попытку.';
+
+  @override
+  String get errorValidation =>
+      'Вопрос некорректный или слишком длинный. Проверьте текст.';
+
+  @override
+  String get errorRateLimit =>
+      'Превышен лимит запросов. Повторите попытку позже.';
+
+  @override
+  String get errorUpstream =>
+      'Сервис ИИ временно недоступен. Попробуйте позже.';
+
+  @override
+  String get errorNotConfigured => 'Сервис ИИ пока не настроен.';
+
+  @override
+  String get errorUpstreamTimeout =>
+      'Превышено время ожидания ответа от сервера ИИ.';
+
+  @override
+  String get errorInvalidResponse => 'Получен некорректный ответ от сервера.';
+
+  @override
+  String get errorUnknown =>
+      'Произошла непредвиденная ошибка. Повторите попытку.';
+
+  @override
+  String get openArticle => 'Открыть статью';
+
+  @override
+  String get copiedMessage => 'Ответ скопирован';
+
+  @override
+  String get chatAiNotice =>
+      'Ответы основаны на статьях Конституции и не являются официальной юридической консультацией.';
+
+  @override
+  String get saveAnswer => 'Сохранить ответ';
+
+  @override
+  String get answerSaved => 'Ответ сохранён';
+
+  @override
+  String get answerAlreadySaved => 'Этот ответ уже сохранён';
+
+  @override
+  String get deleteSavedAnswer => 'Удалить сохранённый ответ';
+
+  @override
+  String get newChat => 'Новый чат';
+
+  @override
+  String get deleteConversation => 'Удалить беседу';
+
+  @override
+  String get deleteConversationTitle => 'Удалить беседу?';
+
+  @override
+  String get deleteConversationBody =>
+      'Эта беседа и все её сообщения будут удалены с устройства.';
+
+  @override
+  String messageCountLabel(Object count) {
+    return '$count сообщ.';
+  }
+
+  @override
+  String get questionLabel => 'Вопрос';
+
+  @override
+  String get settingsSavedNotice => 'Настройки сохраняются на устройстве.';
+
+  @override
+  String get questionTooLong =>
+      'Вопрос слишком длинный (максимум 2000 символов).';
 }

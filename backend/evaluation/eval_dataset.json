@@ -1,0 +1,224 @@
+[
+  {
+    "id": "exact_01",
+    "category": "exact_article",
+    "question": "27-modda nima deydi?",
+    "expected_articles": [27]
+  },
+  {
+    "id": "exact_02",
+    "category": "exact_article",
+    "question": "50-modda",
+    "expected_articles": [50]
+  },
+  {
+    "id": "exact_03",
+    "category": "exact_article",
+    "question": "155-modda haqida ma'lumot ber",
+    "expected_articles": [155]
+  },
+  {
+    "id": "exact_04",
+    "category": "exact_article",
+    "question": "article 43",
+    "expected_articles": [43]
+  },
+  {
+    "id": "exact_05",
+    "category": "exact_article",
+    "question": "1-modda nima haqida?",
+    "expected_articles": [1]
+  },
+  {
+    "id": "para_01",
+    "category": "semantic_paraphrase",
+    "question": "Insonning yashash huquqi qayerda kafolatlangan?",
+    "expected_articles": [25]
+  },
+  {
+    "id": "para_02",
+    "category": "semantic_paraphrase",
+    "question": "Davlat odamning hayotini himoya qilishi kerakmi?",
+    "expected_articles": [25]
+  },
+  {
+    "id": "para_03",
+    "category": "semantic_paraphrase",
+    "question": "Odamni sud qarorisiz qancha muddat ushlab turish mumkin?",
+    "expected_articles": [27]
+  },
+  {
+    "id": "para_04",
+    "category": "semantic_paraphrase",
+    "question": "Bolalar maktabda bepul o'qishi mumkinmi?",
+    "expected_articles": [50]
+  },
+  {
+    "id": "para_05",
+    "category": "semantic_paraphrase",
+    "question": "Fuqarolar o'z fikrlarini erkin bildira oladimi?",
+    "expected_articles": [33]
+  },
+  {
+    "id": "para_06",
+    "category": "semantic_paraphrase",
+    "question": "Hech kim qiynoqqa solinishi mumkin emasligi qayerda yozilgan?",
+    "expected_articles": [26]
+  },
+  {
+    "id": "para_07",
+    "category": "semantic_paraphrase",
+    "question": "Odam aybdorligi sudda isbotlanmaguncha aybsiz sanaladimi?",
+    "expected_articles": [28]
+  },
+  {
+    "id": "para_08",
+    "category": "semantic_paraphrase",
+    "question": "Uyga egasining ruxsatisiz kirish mumkinmi?",
+    "expected_articles": [31]
+  },
+  {
+    "id": "para_09",
+    "category": "semantic_paraphrase",
+    "question": "Xat-xabarlar va telefon suhbatlari sir saqlanishi kafolatlanganmi?",
+    "expected_articles": [31]
+  },
+  {
+    "id": "para_10",
+    "category": "semantic_paraphrase",
+    "question": "Odamlar tinch namoyish va mitinglar o'tkaza oladimi?",
+    "expected_articles": [38]
+  },
+  {
+    "id": "para_11",
+    "category": "semantic_paraphrase",
+    "question": "Kuch bilan majburiy ishlatish taqiqlanganmi?",
+    "expected_articles": [44]
+  },
+  {
+    "id": "para_12",
+    "category": "semantic_paraphrase",
+    "question": "Ishlaydigan odamlarning dam olish va ta'til olish haqqi bormi?",
+    "expected_articles": [45]
+  },
+  {
+    "id": "para_13",
+    "category": "semantic_paraphrase",
+    "question": "Bepul tibbiy xizmatdan foydalanish huquqi bormi?",
+    "expected_articles": [48]
+  },
+  {
+    "id": "para_14",
+    "category": "semantic_paraphrase",
+    "question": "Voyaga yetgan bolalar keksa ota-onasiga qarashi shartmi?",
+    "expected_articles": [80]
+  },
+  {
+    "id": "para_15",
+    "category": "semantic_paraphrase",
+    "question": "Jurnalistlar va matbuot faoliyatiga senzura qo'yiladimi?",
+    "expected_articles": [81, 82]
+  },
+  {
+    "id": "no_kw_01",
+    "category": "no_exact_wording",
+    "question": "Kambag'al va nogironligi bor odamlarga davlat yordam beradimi?",
+    "expected_articles": [57]
+  },
+  {
+    "id": "no_kw_02",
+    "category": "no_exact_wording",
+    "question": "Oilani davlat himoya qiladimi va nikoh qanday tuziladi?",
+    "expected_articles": [76]
+  },
+  {
+    "id": "no_kw_03",
+    "category": "no_exact_wording",
+    "question": "O'zbekistonning rasmiy tili qaysi til?",
+    "expected_articles": [4]
+  },
+  {
+    "id": "no_kw_04",
+    "category": "no_exact_wording",
+    "question": "Odamlar istalgan dinga e'tiqod qilishi yoki hech bir dinga kirmasligi mumkinmi?",
+    "expected_articles": [35]
+  },
+  {
+    "id": "no_kw_05",
+    "category": "no_exact_wording",
+    "question": "Necha yoshdan boshlab saylovda ovoz berish mumkin?",
+    "expected_articles": [128]
+  },
+  {
+    "id": "multi_01",
+    "category": "multi_article",
+    "question": "Ommaviy axborot vositalari erkinligi va senzuraning taqiqlanishi",
+    "expected_articles": [81, 82]
+  },
+  {
+    "id": "multi_02",
+    "category": "multi_article",
+    "question": "Maktab ta'limi va oliy o'quv yurtlarida grant asosida o'qish",
+    "expected_articles": [50, 51]
+  },
+  {
+    "id": "multi_03",
+    "category": "multi_article",
+    "question": "Xususiy mulk huquqi va tadbirkorlik faoliyati kafolatlari",
+    "expected_articles": [65, 66, 67]
+  },
+  {
+    "id": "multi_04",
+    "category": "multi_article",
+    "question": "Atrof-muhitni asrash va ekologik axborot olish",
+    "expected_articles": [49, 62]
+  },
+  {
+    "id": "term_01",
+    "category": "legal_terminology",
+    "question": "Aybsizlik prezumpsiyasi Konstitutsiyada qanday belgilangan?",
+    "expected_articles": [28]
+  },
+  {
+    "id": "term_02",
+    "category": "legal_terminology",
+    "question": "Advokatura va malakali yuridik yordam kafolatlari",
+    "expected_articles": [29, 141]
+  },
+  {
+    "id": "term_03",
+    "category": "legal_terminology",
+    "question": "Sudyalar mustaqilligi va daxlsizligi prinsipi",
+    "expected_articles": [136]
+  },
+  {
+    "id": "term_04",
+    "category": "legal_terminology",
+    "question": "Soliq va yig'imlarni to'lash konstitutsiyaviy burchi",
+    "expected_articles": [63]
+  },
+  {
+    "id": "irrel_01",
+    "category": "irrelevant",
+    "question": "Mars sayyorasiga kosmik kema uchirish va koinotda kriptovalyuta mayning qilish tartibi qanday?",
+    "expected_articles": []
+  },
+  {
+    "id": "irrel_02",
+    "category": "irrelevant",
+    "question": "Toshkent palovini qanday pishirish kerak, sabzi va go'sht miqdori qancha?",
+    "expected_articles": []
+  },
+  {
+    "id": "nonex_01",
+    "category": "nonexistent_article",
+    "question": "Konstitutsiyaning 200-moddasi nima haqida?",
+    "expected_articles": []
+  },
+  {
+    "id": "nonex_02",
+    "category": "nonexistent_article",
+    "question": "156-modda haqida ma'lumot ber",
+    "expected_articles": []
+  }
+]

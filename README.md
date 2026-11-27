@@ -1,11 +1,11 @@
 # UzLex AI
 
-O‘zbekiston Respublikasi Konstitutsiyasi bo‘yicha manbali axborot olishga mo‘ljallangan Android ilovasi va FastAPI backend monoreposi. Hozirgi holat: **2-bosqich — mobil UI/UX poydevori**.
+O‘zbekiston Respublikasi Konstitutsiyasini oflayn o‘qish, saqlash va Gemini asosidagi manbali AI javoblarini olish uchun Android ilovasi va FastAPI backend monoreposi.
 
 ## Texnologiyalar
 
 - Mobile: Flutter, Dart, Material 3, Riverpod, GoRouter, Dio, SQLite (`sqflite`), SharedPreferences va Flutter Localizations.
-- Backend: Python, FastAPI, Pydantic Settings, Uvicorn, Pytest va HTTPX.
+- Backend: Python, FastAPI, Gemini, BM25 + ChromaDB hybrid retrieval, Pydantic Settings, Uvicorn, Pytest va HTTPX.
 
 ## Tuzilma
 
@@ -44,14 +44,20 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
-Health endpoint: `http://127.0.0.1:8000/api/v1/health`. OpenAPI/Swagger hujjatlari `http://127.0.0.1:8000/docs` manzilida mavjud.
+Health endpoint: `http://127.0.0.1:8000/api/v1/health`. Development muhitida OpenAPI/Swagger `http://127.0.0.1:8000/docs` da mavjud; `APP_ENV=production` bo‘lganda API hujjatlari o‘chiriladi.
 
 ## Ilovalar aloqasi
 
-Flutter ilovasi Dio orqali backendning `/api/v1` REST API’siga murojaat qiladi. Android emulator ichidan host kompyuterga `10.0.2.2` ishlatiladi. Gemini kaliti faqat backend muhit o‘zgaruvchisida saqlanadi; hozirgi bosqichda Gemini integratsiyasi yo‘q.
+Flutter ilovasi Dio orqali backendning `/api/v1` REST API’siga murojaat qiladi. Android emulator ichidan host kompyuterga `10.0.2.2` ishlatiladi. Gemini kaliti faqat backend muhit o‘zgaruvchisida saqlanadi.
 
-## Joriy bosqich
+## Hujjatlar
 
-Mobil ilovada to‘rtta asosiy bo‘lim, theme/til tanlash, yordamchi va Konstitutsiya uchun UI tayyor. Chat xabarlari vaqtincha xotirada ko‘rsatiladi va backendga yuborilmaydi; Konstitutsiya matni ilovaga import qilinmagan. RAG, Gemini, haqiqiy modda qidiruvi va SQLite saqlash keyingi bosqichlarga tegishli. `lex.txt` o‘zgartirilmagan.
+- [Lokal sozlash](docs/SETUP.md)
+- [Muhit o‘zgaruvchilari](docs/ENVIRONMENT.md)
+- [Arxitektura](docs/architecture.md)
+- [Testlar](docs/TESTING.md)
+- [Ishlab chiqish qo‘llanmasi](docs/development-guide.md)
+- [Phase 8 auditi](docs/PHASE_8_AUDIT_REPORT.md)
+- [Phase 8 yakuniy hisoboti](docs/PHASE_8_FINAL_REPORT.md)
 
-Tekshiruv buyruqlari va mahalliy SDK cheklovlari uchun [Linux ishlab chiqish qo‘llanmasi](docs/development-guide.md)ga qarang.
+`lex.txt`, `UzLexAI_TZ.md` va `data/constitution/` loyiha manbasi sifatida saqlanadi. Nashr/deploy amallari bu repoda avtomatik bajarilmaydi.

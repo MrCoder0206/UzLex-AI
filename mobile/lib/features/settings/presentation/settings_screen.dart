@@ -180,7 +180,7 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          strings.temporaryState,
+          strings.settingsSavedNotice,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,

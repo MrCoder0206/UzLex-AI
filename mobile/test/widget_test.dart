@@ -4,8 +4,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uzlex_ai/app/app.dart';
 import 'package:uzlex_ai/core/state/app_settings.dart';
+import 'package:uzlex_ai/features/assistant/data/assistant_repository.dart';
+import 'package:uzlex_ai/features/assistant/domain/chat_models.dart';
 import 'package:uzlex_ai/features/constitution/data/constitution_repository.dart';
 import 'package:uzlex_ai/features/constitution/data/constitution_providers.dart';
+
+class _MockAssistantRepository implements AssistantRepository {
+  @override
+  Future<ChatResponse> sendMessage(ChatRequest request) async {
+    return const ChatResponse(
+      conversationId: 'test-conv',
+      answer: 'Test AI javobi.',
+      sources: [],
+      model: 'gemini-3.5-flash-lite',
+      requestId: 'test-req',
+    );
+  }
+}
 
 void main() {
   testWidgets('localizes app and Material/Cupertino widgets in all languages', (
@@ -61,9 +76,18 @@ void main() {
   });
 
   testWidgets(
-    'keeps chat messages local and explains that AI is not connected',
+    'sends chat message to assistant repository and displays response',
     (tester) async {
-      await tester.pumpWidget(const ProviderScope(child: UzLexApp()));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            assistantRepositoryProvider.overrideWithValue(
+              _MockAssistantRepository(),
+            ),
+          ],
+          child: const UzLexApp(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), 'Test savolim');
@@ -71,11 +95,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Test savolim'), findsOneWidget);
-      expect(
-        find.textContaining('savolingiz serverga yuborilmadi'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Savolga javob'), findsNothing);
+      expect(find.text('Test AI javobi.'), findsOneWidget);
     },
   );
 

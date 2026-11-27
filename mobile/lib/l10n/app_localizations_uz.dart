@@ -330,4 +330,95 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get savedPersistently => 'Saqlangan moddalar ushbu qurilmada qoladi.';
+
+  @override
+  String get assistantLoading => 'Javob tayyorlanmoqda…';
+
+  @override
+  String get assistantErrorTitle => 'Javob olishda xatolik';
+
+  @override
+  String get errorNetwork =>
+      'Internetga ulanishni tekshiring va qayta urinib ko‘ring.';
+
+  @override
+  String get errorServerUnavailable =>
+      'Serverga ulanib bo‘lmadi. Keyinroq qayta urinib ko‘ring.';
+
+  @override
+  String get errorTimeout => 'So‘rov vaqti tugadi. Qayta urinib ko‘ring.';
+
+  @override
+  String get errorValidation =>
+      'Savol noto‘g‘ri yoki juda uzun. Matnni tekshiring.';
+
+  @override
+  String get errorRateLimit =>
+      'So‘rovlar limiti oshib ketdi. Birozdan so‘ng qayta urinib ko‘ring.';
+
+  @override
+  String get errorUpstream =>
+      'AI xizmati vaqtincha ishlamayapti. Keyinroq urinib ko‘ring.';
+
+  @override
+  String get errorNotConfigured => 'AI xizmati hozircha sozlanmagan.';
+
+  @override
+  String get errorUpstreamTimeout => 'AI serveridan javob kutish vaqti tugadi.';
+
+  @override
+  String get errorInvalidResponse => 'Serverdan noto‘g‘ri javob keldi.';
+
+  @override
+  String get errorUnknown =>
+      'Kutilmagan xatolik yuz berdi. Qayta urinib ko‘ring.';
+
+  @override
+  String get openArticle => 'Moddani ochish';
+
+  @override
+  String get copiedMessage => 'Javob nusxalandi';
+
+  @override
+  String get chatAiNotice =>
+      'Javoblar Konstitutsiya moddalariga asoslanadi va rasmiy yuridik maslahat emas.';
+
+  @override
+  String get saveAnswer => 'Javobni saqlash';
+
+  @override
+  String get answerSaved => 'Javob saqlandi';
+
+  @override
+  String get answerAlreadySaved => 'Bu javob allaqachon saqlangan';
+
+  @override
+  String get deleteSavedAnswer => 'Saqlangan javobni o‘chirish';
+
+  @override
+  String get newChat => 'Yangi suhbat';
+
+  @override
+  String get deleteConversation => 'Suhbatni o‘chirish';
+
+  @override
+  String get deleteConversationTitle => 'Suhbat o‘chirilsinmi?';
+
+  @override
+  String get deleteConversationBody =>
+      'Ushbu suhbat va uning barcha xabarlari qurilmadan o‘chiriladi.';
+
+  @override
+  String messageCountLabel(Object count) {
+    return '$count ta xabar';
+  }
+
+  @override
+  String get questionLabel => 'Savol';
+
+  @override
+  String get settingsSavedNotice => 'Sozlamalar qurilmada doimiy saqlanadi.';
+
+  @override
+  String get questionTooLong => 'Savol juda uzun (maksimal 2000 belgi).';
 }

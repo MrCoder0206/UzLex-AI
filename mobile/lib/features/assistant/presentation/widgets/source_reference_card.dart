@@ -4,7 +4,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/answer_source.dart';
 
-/// Displays a source supplied by a future retrieval response.
+/// Displays a backend-provided Constitution source card.
 class SourceReferenceCard extends StatelessWidget {
   const SourceReferenceCard({
     required this.source,
@@ -19,6 +19,11 @@ class SourceReferenceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final chapter = source.chapter?.trim();
+    final hierarchy = (chapter != null && chapter.isNotEmpty)
+        ? '${source.section} · $chapter'
+        : source.section;
+
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(14),
@@ -37,34 +42,45 @@ class SourceReferenceCard extends StatelessWidget {
                   ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ),
-              Icon(
-                Icons.open_in_new_rounded,
-                size: 17,
-                color: scheme.onSurfaceVariant,
+              Tooltip(
+                message: strings.openArticle,
+                child: Icon(
+                  Icons.open_in_new_rounded,
+                  size: 17,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 5),
-          Text(
-            source.title,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${source.section} · ${source.chapter}',
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            source.excerpt,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.4),
-          ),
+          if (source.title.isNotEmpty) ...[
+            const SizedBox(height: 5),
+            Text(
+              source.title,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ],
+          if (hierarchy.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              hierarchy,
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
+          if (source.excerpt.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              source.excerpt,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(height: 1.4),
+            ),
+          ],
         ],
       ),
     );

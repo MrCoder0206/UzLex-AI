@@ -2,12 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_ru.dart';
@@ -697,6 +693,168 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Saqlangan moddalar ushbu qurilmada qoladi.'**
   String get savedPersistently;
+
+  /// No description provided for @assistantLoading.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob tayyorlanmoqda…'**
+  String get assistantLoading;
+
+  /// No description provided for @assistantErrorTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob olishda xatolik'**
+  String get assistantErrorTitle;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internetga ulanishni tekshiring va qayta urinib ko‘ring.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorServerUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Serverga ulanib bo‘lmadi. Keyinroq qayta urinib ko‘ring.'**
+  String get errorServerUnavailable;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In uz, this message translates to:
+  /// **'So‘rov vaqti tugadi. Qayta urinib ko‘ring.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol noto‘g‘ri yoki juda uzun. Matnni tekshiring.'**
+  String get errorValidation;
+
+  /// No description provided for @errorRateLimit.
+  ///
+  /// In uz, this message translates to:
+  /// **'So‘rovlar limiti oshib ketdi. Birozdan so‘ng qayta urinib ko‘ring.'**
+  String get errorRateLimit;
+
+  /// No description provided for @errorUpstream.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI xizmati vaqtincha ishlamayapti. Keyinroq urinib ko‘ring.'**
+  String get errorUpstream;
+
+  /// No description provided for @errorNotConfigured.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI xizmati hozircha sozlanmagan.'**
+  String get errorNotConfigured;
+
+  /// No description provided for @errorUpstreamTimeout.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI serveridan javob kutish vaqti tugadi.'**
+  String get errorUpstreamTimeout;
+
+  /// No description provided for @errorInvalidResponse.
+  ///
+  /// In uz, this message translates to:
+  /// **'Serverdan noto‘g‘ri javob keldi.'**
+  String get errorInvalidResponse;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kutilmagan xatolik yuz berdi. Qayta urinib ko‘ring.'**
+  String get errorUnknown;
+
+  /// No description provided for @openArticle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Moddani ochish'**
+  String get openArticle;
+
+  /// No description provided for @copiedMessage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob nusxalandi'**
+  String get copiedMessage;
+
+  /// No description provided for @chatAiNotice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblar Konstitutsiya moddalariga asoslanadi va rasmiy yuridik maslahat emas.'**
+  String get chatAiNotice;
+
+  /// No description provided for @saveAnswer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobni saqlash'**
+  String get saveAnswer;
+
+  /// No description provided for @answerSaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob saqlandi'**
+  String get answerSaved;
+
+  /// No description provided for @answerAlreadySaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu javob allaqachon saqlangan'**
+  String get answerAlreadySaved;
+
+  /// No description provided for @deleteSavedAnswer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan javobni o‘chirish'**
+  String get deleteSavedAnswer;
+
+  /// No description provided for @newChat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi suhbat'**
+  String get newChat;
+
+  /// No description provided for @deleteConversation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suhbatni o‘chirish'**
+  String get deleteConversation;
+
+  /// No description provided for @deleteConversationTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suhbat o‘chirilsinmi?'**
+  String get deleteConversationTitle;
+
+  /// No description provided for @deleteConversationBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ushbu suhbat va uning barcha xabarlari qurilmadan o‘chiriladi.'**
+  String get deleteConversationBody;
+
+  /// No description provided for @messageCountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta xabar'**
+  String messageCountLabel(Object count);
+
+  /// No description provided for @questionLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol'**
+  String get questionLabel;
+
+  /// No description provided for @settingsSavedNotice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sozlamalar qurilmada doimiy saqlanadi.'**
+  String get settingsSavedNotice;
+
+  /// No description provided for @questionTooLong.
+  ///
+  /// In uz, this message translates to:
+  /// **'Savol juda uzun (maksimal 2000 belgi).'**
+  String get questionTooLong;
 }
 
 class _AppLocalizationsDelegate

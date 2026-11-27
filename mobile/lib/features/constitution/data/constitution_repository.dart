@@ -7,7 +7,8 @@ import 'package:sqflite/sqflite.dart';
 import '../../../core/database/local_database.dart';
 import '../domain/constitution_dataset.dart';
 
-const constitutionDatasetAssetPath = '../data/constitution/constitution.json';
+const constitutionDatasetAssetPath =
+    'assets/data/constitution/constitution.json';
 
 typedef ConstitutionAssetLoader = Future<String> Function();
 

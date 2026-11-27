@@ -49,7 +49,7 @@ Har bir `flutter gen-l10n` buyrug‘idan keyin patch utilitasini ishga tushiring
 
 Yangi tarjima qo‘shish uchun `lib/l10n/app_uz.arb`, `lib/l10n/app_ru.arb` va `lib/l10n/app_en.arb` fayllariga bir xil key qo‘shib, keyin `flutter gen-l10n` va patch utilitasini bajaring. Generator sinxron Dart fayllarini yaratadi.
 
-Kod tekshiruvining tartibi: `dart format lib test`, `flutter analyze`, `flutter test`, `flutter build apk --debug`. Debug APK `build/app/outputs/flutter-apk/app-debug.apk` manzilida yaratiladi.
+Kod tekshiruvining tartibi: `dart format lib test`, `flutter analyze`, `flutter test`, `flutter build apk --debug`. Debug APK `build/app/outputs/flutter-apk/app-debug.apk` manzilida yaratiladi. Constitution reader ma’lumoti `../data/constitution/constitution.json` app assetidan olinadi; Flutter ichida JSON nusxasi yaratilmaydi. SQLite schema v2 preamble va dataset metadata jadvallarini o‘z ichiga oladi. Linux testlarida `sqflite_common_ffi` ishlatiladi; Android qurilmada `sqflite` native SQLite’dan foydalanadi.
 
 Debug APK: `flutter build apk --debug`. Flutter SDK yo‘q bo‘lsa, bu buyruqlarni bajarish uchun SDK o‘rnatilishi kerak. Android emulator uchun backend URL `http://10.0.2.2:8000`; jismoniy qurilmada host kompyuterning LAN IP manzilini `ApiConfig.baseUrl` orqali belgilang.
 

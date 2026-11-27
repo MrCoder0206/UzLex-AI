@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uzlex_ai/app/app.dart';
 import 'package:uzlex_ai/core/state/app_settings.dart';
+import 'package:uzlex_ai/features/constitution/data/constitution_repository.dart';
+import 'package:uzlex_ai/features/constitution/data/constitution_providers.dart';
 
 void main() {
   testWidgets('localizes app and Material/Cupertino widgets in all languages', (
@@ -99,22 +101,43 @@ void main() {
     expect(find.text('Settings'), findsNWidgets(2));
   });
 
-  testWidgets('constitution screen shows structure without fabricated text', (
+  testWidgets('constitution screen renders provider-backed section data', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: UzLexApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          constitutionHomeProvider.overrideWith(
+            (ref) async => const ConstitutionHomeData(
+              title: 'OʻZBEKISTON RESPUBLIKASI KONSTITUTSIYASI',
+              preambleHeading: 'MUQADDIMA',
+              preamble: 'test fixture',
+              chaptersCount: 27,
+              articlesCount: 155,
+              sections: [
+                ConstitutionSectionSummary(
+                  id: 'section-01',
+                  number: 1,
+                  title: 'ASOSIY PRINSIPLAR',
+                  originalHeading: 'BIRINCHI BOʻLIM. ASOSIY PRINSIPLAR',
+                  chapterCount: 4,
+                  articleCount: 18,
+                ),
+              ],
+            ),
+          ),
+        ],
+        child: const UzLexApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Konstitutsiya').last);
-    await tester.pumpAndSettle();
+    for (var attempt = 0; attempt < 20; attempt++) {
+      await tester.pump(const Duration(milliseconds: 250));
+      if (find.text('ASOSIY PRINSIPLAR').evaluate().isNotEmpty) break;
+    }
     expect(find.text('Bo‘limlar'), findsOneWidget);
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.textContaining('Konstitutsiya matni hali ilovaga kiritilmagan'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Modda 1:'), findsNothing);
+    expect(find.text('ASOSIY PRINSIPLAR'), findsOneWidget);
   });
 
   testWidgets(

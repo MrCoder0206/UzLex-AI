@@ -60,6 +60,12 @@ final appRouter = GoRouter(
       ),
     ),
     GoRoute(
+      path: '/constitution/chapter/:chapterId',
+      name: 'chapter',
+      builder: (context, state) =>
+          ChapterScreen(chapterId: state.pathParameters['chapterId'] ?? ''),
+    ),
+    GoRoute(
       path: '/article/:number',
       name: 'article',
       builder: (context, state) => ArticleDetailScreen(

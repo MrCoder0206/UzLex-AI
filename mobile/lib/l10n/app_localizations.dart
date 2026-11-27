@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedArticlesEmpty.
   ///
   /// In uz, this message translates to:
-  /// **'Saqlangan moddalar ko‘rinishi tayyor. Rasmiy matnlar va doimiy saqlash keyingi bosqichda ulanadi.'**
+  /// **'Hozircha Konstitutsiyadan moddalar saqlanmagan.'**
   String get savedArticlesEmpty;
 
   /// No description provided for @savedAnswersEmpty.
@@ -607,6 +607,96 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Modda raqamini 1–155 oralig‘ida kiriting.'**
   String get articleNumberError;
+
+  /// No description provided for @chapters.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boblar'**
+  String get chapters;
+
+  /// No description provided for @preamble.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muqaddima'**
+  String get preamble;
+
+  /// No description provided for @retry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta urinish'**
+  String get retry;
+
+  /// No description provided for @noSearchResults.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mos moddalar topilmadi'**
+  String get noSearchResults;
+
+  /// No description provided for @searchPrompt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modda raqami yoki kalit so‘zni kiriting.'**
+  String get searchPrompt;
+
+  /// No description provided for @bookmarked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan'**
+  String get bookmarked;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan moddadan olib tashlash'**
+  String get removeBookmark;
+
+  /// No description provided for @previousArticle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oldingi modda'**
+  String get previousArticle;
+
+  /// No description provided for @nextArticle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi modda'**
+  String get nextArticle;
+
+  /// No description provided for @sectionArticles.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ushbu bo‘lim moddalari'**
+  String get sectionArticles;
+
+  /// No description provided for @articleUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modda topilmadi.'**
+  String get articleUnavailable;
+
+  /// No description provided for @readerError.
+  ///
+  /// In uz, this message translates to:
+  /// **'Konstitutsiyani yuklab bo‘lmadi.'**
+  String get readerError;
+
+  /// No description provided for @articleCountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta modda'**
+  String articleCountLabel(Object count);
+
+  /// No description provided for @chapterCountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta bob'**
+  String chapterCountLabel(Object count);
+
+  /// No description provided for @savedPersistently.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangan moddalar ushbu qurilmada qoladi.'**
+  String get savedPersistently;
 }
 
 class _AppLocalizationsDelegate

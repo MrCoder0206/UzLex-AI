@@ -194,8 +194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get savedEmptyTitle => 'Пока здесь пусто';
 
   @override
-  String get savedArticlesEmpty =>
-      'Раздел для сохранённых статей готов. Официальные тексты и постоянное хранение появятся на следующем этапе.';
+  String get savedArticlesEmpty => 'Пока нет сохранённых статей Конституции.';
 
   @override
   String get savedAnswersEmpty =>
@@ -280,4 +279,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get articleNumberError => 'Введите номер статьи от 1 до 155.';
+
+  @override
+  String get chapters => 'Главы';
+
+  @override
+  String get preamble => 'Преамбула';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get noSearchResults => 'Подходящие статьи не найдены';
+
+  @override
+  String get searchPrompt => 'Введите номер статьи или ключевое слово.';
+
+  @override
+  String get bookmarked => 'Сохранено';
+
+  @override
+  String get removeBookmark => 'Удалить статью из сохранённых';
+
+  @override
+  String get previousArticle => 'Предыдущая статья';
+
+  @override
+  String get nextArticle => 'Следующая статья';
+
+  @override
+  String get sectionArticles => 'Статьи этого раздела';
+
+  @override
+  String get articleUnavailable => 'Статья не найдена.';
+
+  @override
+  String get readerError => 'Не удалось загрузить Конституцию.';
+
+  @override
+  String articleCountLabel(Object count) {
+    return 'Статей: $count';
+  }
+
+  @override
+  String chapterCountLabel(Object count) {
+    return 'Глав: $count';
+  }
+
+  @override
+  String get savedPersistently => 'Сохранённые статьи остаются на устройстве.';
 }

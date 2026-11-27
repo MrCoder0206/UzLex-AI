@@ -196,7 +196,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get savedArticlesEmpty =>
-      'Saqlangan moddalar ko‘rinishi tayyor. Rasmiy matnlar va doimiy saqlash keyingi bosqichda ulanadi.';
+      'Hozircha Konstitutsiyadan moddalar saqlanmagan.';
 
   @override
   String get savedAnswersEmpty =>
@@ -281,4 +281,53 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get articleNumberError => 'Modda raqamini 1–155 oralig‘ida kiriting.';
+
+  @override
+  String get chapters => 'Boblar';
+
+  @override
+  String get preamble => 'Muqaddima';
+
+  @override
+  String get retry => 'Qayta urinish';
+
+  @override
+  String get noSearchResults => 'Mos moddalar topilmadi';
+
+  @override
+  String get searchPrompt => 'Modda raqami yoki kalit so‘zni kiriting.';
+
+  @override
+  String get bookmarked => 'Saqlangan';
+
+  @override
+  String get removeBookmark => 'Saqlangan moddadan olib tashlash';
+
+  @override
+  String get previousArticle => 'Oldingi modda';
+
+  @override
+  String get nextArticle => 'Keyingi modda';
+
+  @override
+  String get sectionArticles => 'Ushbu bo‘lim moddalari';
+
+  @override
+  String get articleUnavailable => 'Modda topilmadi.';
+
+  @override
+  String get readerError => 'Konstitutsiyani yuklab bo‘lmadi.';
+
+  @override
+  String articleCountLabel(Object count) {
+    return '$count ta modda';
+  }
+
+  @override
+  String chapterCountLabel(Object count) {
+    return '$count ta bob';
+  }
+
+  @override
+  String get savedPersistently => 'Saqlangan moddalar ushbu qurilmada qoladi.';
 }

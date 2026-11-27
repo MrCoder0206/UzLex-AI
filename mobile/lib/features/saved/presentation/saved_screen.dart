@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../constitution/data/constitution_providers.dart';
+import '../../constitution/presentation/widgets/article_list_tile.dart';
 
-class SavedScreen extends StatelessWidget {
+class SavedScreen extends ConsumerWidget {
   const SavedScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     return DefaultTabController(
       length: 3,
@@ -45,17 +49,58 @@ class SavedScreen extends StatelessWidget {
           Expanded(
             child: TabBarView(
               children: [
-                _SavedEmptyState(
-                  icon: Icons.bookmark_border_rounded,
-                  title: strings.savedEmptyTitle,
-                  description: strings.savedArticlesEmpty,
-                ),
-                _SavedEmptyState(
+                ref
+                    .watch(savedArticlesProvider)
+                    .when(
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (error, _) => EmptyState(
+                        icon: Icons.error_outline,
+                        title: strings.readerError,
+                        description: error.toString(),
+                        actionLabel: strings.retry,
+                        onAction: () => ref.invalidate(savedArticlesProvider),
+                      ),
+                      data: (articles) => articles.isEmpty
+                          ? EmptyState(
+                              icon: Icons.bookmark_border,
+                              title: strings.savedEmptyTitle,
+                              description: strings.savedArticlesEmpty,
+                            )
+                          : ListView(
+                              padding: const EdgeInsets.all(20),
+                              children: [
+                                for (final article in articles)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 8),
+                                    child: ArticleListTile(
+                                      number: article.number,
+                                      title:
+                                          article.title ??
+                                          article.originalHeading,
+                                      isBookmarked: true,
+                                      onTap: () => context.push(
+                                        '/article/${article.number}',
+                                      ),
+                                      onBookmark: () async {
+                                        await ref
+                                            .read(
+                                              constitutionRepositoryProvider,
+                                            )
+                                            .removeBookmark(article.id);
+                                        ref.invalidate(savedArticlesProvider);
+                                      },
+                                    ),
+                                  ),
+                              ],
+                            ),
+                    ),
+                EmptyState(
                   icon: Icons.auto_awesome_outlined,
                   title: strings.savedEmptyTitle,
                   description: strings.savedAnswersEmpty,
                 ),
-                _SavedEmptyState(
+                EmptyState(
                   icon: Icons.forum_outlined,
                   title: strings.savedEmptyTitle,
                   description: strings.historyEmpty,
@@ -66,7 +111,7 @@ class SavedScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
             child: Text(
-              strings.temporaryState,
+              strings.savedPersistently,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -76,22 +121,5 @@ class SavedScreen extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class _SavedEmptyState extends StatelessWidget {
-  const _SavedEmptyState({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
-
-  final IconData icon;
-  final String title;
-  final String description;
-
-  @override
-  Widget build(BuildContext context) {
-    return EmptyState(icon: icon, title: title, description: description);
   }
 }

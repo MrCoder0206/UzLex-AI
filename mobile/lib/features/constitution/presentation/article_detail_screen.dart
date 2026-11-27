@@ -1,24 +1,28 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/constitution_providers.dart';
 
-class ArticleDetailScreen extends StatefulWidget {
+class ArticleDetailScreen extends ConsumerStatefulWidget {
   const ArticleDetailScreen({required this.number, super.key});
-
   final int number;
 
   @override
-  State<ArticleDetailScreen> createState() => _ArticleDetailScreenState();
+  ConsumerState<ArticleDetailScreen> createState() =>
+      _ArticleDetailScreenState();
 }
 
-class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
+class _ArticleDetailScreenState extends ConsumerState<ArticleDetailScreen> {
   double _fontSize = 17;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final repository = ref.watch(constitutionRepositoryProvider);
+    final articleValue = ref.watch(constitutionArticleProvider(widget.number));
     return Scaffold(
       appBar: AppBar(
         title: Text(strings.articleTitle(widget.number)),
@@ -35,81 +39,121 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                 setState(() => _fontSize = (_fontSize + 1).clamp(14, 24)),
             icon: const Icon(Icons.text_increase_rounded),
           ),
-          const SizedBox(width: 4),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
-        children: [
-          AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: scheme.primary.withValues(alpha: .09),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Text(
-                    strings.articleSection,
-                    style: TextStyle(
-                      color: scheme.primary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
+      body: articleValue.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => EmptyState(
+          icon: Icons.error_outline,
+          title: strings.readerError,
+          description: error.toString(),
+          actionLabel: strings.retry,
+          onAction: () =>
+              ref.invalidate(constitutionArticleProvider(widget.number)),
+        ),
+        data: (article) {
+          if (article == null) {
+            return EmptyState(
+              icon: Icons.search_off,
+              title: strings.articleUnavailable,
+              description: '',
+            );
+          }
+          return FutureBuilder<bool>(
+            future: repository.isBookmarked(article.id),
+            builder: (context, bookmarkSnapshot) {
+              final saved = bookmarkSnapshot.data ?? false;
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+                children: [
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            article.sectionTitle,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                          if (article.chapterTitle != null) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              article.chapterTitle!,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          Text(
+                            article.title ?? article.originalHeading,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 18),
+                          SelectableText(
+                            article.content,
+                            style: TextStyle(fontSize: _fontSize, height: 1.6),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  strings.articleTitle(widget.number),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed:
+                        bookmarkSnapshot.connectionState ==
+                            ConnectionState.waiting
+                        ? null
+                        : () async {
+                            if (saved) {
+                              await repository.removeBookmark(article.id);
+                            } else {
+                              await repository.addBookmark(article.id);
+                            }
+                            ref.invalidate(savedArticlesProvider);
+                            setState(() {});
+                          },
+                    icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
+                    label: Text(
+                      saved ? strings.removeBookmark : strings.bookmark,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  strings.articleChapter,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: widget.number > 1
+                              ? () => context.pushReplacement(
+                                  '/article/${widget.number - 1}',
+                                )
+                              : null,
+                          icon: const Icon(Icons.chevron_left),
+                          label: Text(strings.previousArticle),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: widget.number < 155
+                              ? () => context.pushReplacement(
+                                  '/article/${widget.number + 1}',
+                                )
+                              : null,
+                          icon: const Icon(Icons.chevron_right),
+                          label: Text(strings.nextArticle),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 22),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: scheme.surfaceContainerHighest.withValues(alpha: .5),
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Text(
-                    strings.articleDataUnavailable,
-                    style: TextStyle(fontSize: _fontSize, height: 1.55),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: () => ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(content: Text(strings.featureUnavailable)),
-              ),
-            icon: const Icon(Icons.auto_awesome_rounded),
-            label: Text(strings.explainWithAi),
-          ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            onPressed: null,
-            icon: const Icon(Icons.bookmark_border_rounded),
-            label: Text(strings.bookmark),
-          ),
-        ],
+                ],
+              );
+            },
+          );
+        },
       ),
     );
   }

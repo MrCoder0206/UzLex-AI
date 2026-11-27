@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
   Mobile[Flutter Android ilovasi] -->|HTTPS, /api/v1| API[FastAPI]
-  Mobile --> Local[(SQLite: kelajakdagi offline ma'lumotlar)]
+  Mobile --> Local[(SQLite: offline Constitution reader)]
   Mobile --> Settings[Riverpod: joriy ishga tushirishdagi UI sozlamalari]
   API --> Services[Services]
   Services -. kelajakdagi retrieval .-> Corpus[(Konstitutsiya korpusi / SQLite FTS5)]
@@ -19,7 +19,7 @@ flowchart LR
 - `features/`: `assistant`, `constitution`, `saved`, `settings` mustaqil feature’lari. Har birida keyinchalik presentation/application/data/domain qatlamlari zaruratga qarab qo‘shiladi.
 - `assets/`: rasm, ikonka va shriftlar uchun kataloglar.
 
-GoRouter `StatefulShellRoute.indexedStack` orqali to‘rtta bo‘lim holatini tablar orasida saqlaydi. Riverpod mavzu va tilni ishga tushirish davomida boshqaradi; bu tanlovlar hozircha diskka yozilmaydi. Chat savollari ham faqat xotirada ko‘rsatiladi, serverga yuborilmaydi. Rasmiy Konstitutsiya matni ilovaga ulanmagani uchun bo‘lim/modda ekranlari buni ochiq ko‘rsatadi. `sqflite` va `shared_preferences` keyingi offline ma’lumotlar bosqichiga ajratilgan.
+GoRouter `StatefulShellRoute.indexedStack` orqali to‘rtta bo‘lim holatini tablar orasida saqlaydi. Riverpod mavzu va tilni ishga tushirish davomida boshqaradi; bu tanlovlar hozircha diskka yozilmaydi. Chat savollari faqat xotirada ko‘rsatiladi, serverga yuborilmaydi. Konstitutsiya JSON’i ilova asseti sifatida bir marta SQLite’ga tranzaksiyada import qilinadi. `ConstitutionRepository` barcha SQLite so‘rovlarini, lokal matn qidiruvini va modda saqlashni boshqaradi; `LocalDatabase` schema migratsiyalari va foreign keylarni yoqadi. Saqlangan moddalar DB qayta ochilganda qoladi.
 
 ## Backend qatlamlari
 
@@ -55,4 +55,4 @@ constitution.json
    +--> Future Backend Retrieval / RAG
 ```
 
-Hozirgi bosqichda dataset yaratish va validatsiya bor. Flutter UI importi, SQLite, offline qidiruv, backend retrieval va RAG keyingi bosqichlardir; ilova ularga ulanmagan.
+Phase 3 parseri JSON datasetni yaratadi va manba checksumini/strukturasini tekshiradi. Phase 4 mobil ilovasi ayni JSON’ni SQLite’ga olib kiradi, bo‘lim/bob/moddalarni ko‘rsatadi, SQLite orqali kalit so‘z yoki modda raqami bilan lokal qidiradi va bookmarklarni saqlaydi. Backend retrieval va RAG bu reader’dan mustaqil, hozir ulanmagan.

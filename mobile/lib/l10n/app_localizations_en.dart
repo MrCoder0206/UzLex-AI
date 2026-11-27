@@ -196,7 +196,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedArticlesEmpty =>
-      'The saved articles view is ready. Official text and persistent storage will be connected in a later phase.';
+      'No Constitution articles have been saved yet.';
 
   @override
   String get savedAnswersEmpty =>
@@ -280,4 +280,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get articleNumberError => 'Enter an article number from 1 to 155.';
+
+  @override
+  String get chapters => 'Chapters';
+
+  @override
+  String get preamble => 'Preamble';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get noSearchResults => 'No matching articles';
+
+  @override
+  String get searchPrompt => 'Enter an article number or keyword.';
+
+  @override
+  String get bookmarked => 'Saved';
+
+  @override
+  String get removeBookmark => 'Remove saved article';
+
+  @override
+  String get previousArticle => 'Previous article';
+
+  @override
+  String get nextArticle => 'Next article';
+
+  @override
+  String get sectionArticles => 'Articles in this section';
+
+  @override
+  String get articleUnavailable => 'Article not found.';
+
+  @override
+  String get readerError => 'The Constitution could not be loaded.';
+
+  @override
+  String articleCountLabel(Object count) {
+    return '$count articles';
+  }
+
+  @override
+  String chapterCountLabel(Object count) {
+    return '$count chapters';
+  }
+
+  @override
+  String get savedPersistently => 'Saved articles remain on this device.';
 }

@@ -1,125 +1,153 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/search_field.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/constitution_providers.dart';
+import 'widgets/article_list_tile.dart';
 import 'widgets/section_list_tile.dart';
 
-class ConstitutionScreen extends StatefulWidget {
+class ConstitutionScreen extends ConsumerStatefulWidget {
   const ConstitutionScreen({super.key});
 
   @override
-  State<ConstitutionScreen> createState() => _ConstitutionScreenState();
+  ConsumerState<ConstitutionScreen> createState() => _ConstitutionScreenState();
 }
 
-class _ConstitutionScreenState extends State<ConstitutionScreen> {
-  final _searchController = TextEditingController();
+class _ConstitutionScreenState extends ConsumerState<ConstitutionScreen> {
+  final _controller = TextEditingController();
+  Timer? _timer;
   String _query = '';
 
   @override
   void dispose() {
-    _searchController.dispose();
+    _timer?.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
-  void _search(String value) {
-    final query = value.trim();
-    final number = int.tryParse(query);
-    if (number == null) return;
-    final strings = AppLocalizations.of(context);
-    if (number < 1 || number > 155) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(strings.articleNumberError)));
+  void _changed(String value) {
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) setState(() => _query = value.trim());
+    });
+  }
+
+  void _submit(String value) {
+    _timer?.cancel();
+    final number = int.tryParse(value.trim());
+    if (number != null && number > 0 && number <= 155) {
+      context.push('/article/$number');
       return;
     }
-    context.push('/article/$number');
+    setState(() => _query = value.trim());
   }
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final hasSearch = _query.trim().isNotEmpty;
+    final home = ref.watch(constitutionHomeProvider);
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           sliver: SliverList.list(
             children: [
               Text(
                 strings.constitution,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -.5,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                strings.constitutionIntro,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 8),
               SearchField(
-                controller: _searchController,
+                controller: _controller,
                 hintText: strings.constitutionSearchHint,
-                onChanged: (value) => setState(() => _query = value),
-                onSubmitted: _search,
+                onChanged: _changed,
+                onSubmitted: _submit,
               ),
               const SizedBox(height: 16),
-              if (hasSearch)
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: EmptyState(
-                    icon: Icons.manage_search_rounded,
-                    title: strings.search,
-                    description: strings.searchUnavailable,
+              home.when(
+                loading: () => const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: CircularProgressIndicator(),
                   ),
-                )
-              else ...[
-                _ConstitutionOverview(strings: strings),
-                const SizedBox(height: 23),
-                Row(
+                ),
+                error: (error, _) => EmptyState(
+                  icon: Icons.error_outline,
+                  title: strings.readerError,
+                  description: error.toString(),
+                  actionLabel: strings.retry,
+                  onAction: () => ref.invalidate(constitutionHomeProvider),
+                ),
+                data: (data) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      strings.sections,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              data.title,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              '${data.sections.length} ${strings.sectionsCount} · ${data.chaptersCount} ${strings.chaptersCount} · ${data.articlesCount} ${strings.articlesCount}',
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              data.preambleHeading,
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              data.preamble,
+                              maxLines: 5,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const Spacer(),
-                    Text(
-                      '06',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
-                        fontWeight: FontWeight.w800,
+                    const SizedBox(height: 20),
+                    if (_query.isNotEmpty) ...[
+                      Text(
+                        strings.search,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                    ),
+                      const SizedBox(height: 8),
+                      _SearchResults(query: _query),
+                    ] else ...[
+                      Text(
+                        strings.sections,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 10),
+                      for (final section in data.sections) ...[
+                        SectionListTile(
+                          title: section.title,
+                          subtitle:
+                              '${section.chapterCount} ${strings.chaptersCount} · ${section.articleCount} ${strings.articlesCount}',
+                          onTap: () => context.push(
+                            '/constitution/section/${section.number}',
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                    ],
                   ],
                 ),
-                const SizedBox(height: 12),
-                for (var number = 1; number <= 6; number++) ...[
-                  SectionListTile(
-                    title: strings.sectionLabel(number),
-                    subtitle: strings.sectionTitleUnavailable,
-                    onTap: () => context.push('/constitution/section/$number'),
-                  ),
-                  if (number < 6) const SizedBox(height: 9),
-                ],
-                const SizedBox(height: 15),
-                Text(
-                  strings.constitutionDataUnavailable,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+              ),
             ],
           ),
         ),
@@ -128,109 +156,38 @@ class _ConstitutionScreenState extends State<ConstitutionScreen> {
   }
 }
 
-class _ConstitutionOverview extends StatelessWidget {
-  const _ConstitutionOverview({required this.strings});
-
-  final AppLocalizations strings;
+class _SearchResults extends ConsumerWidget {
+  const _SearchResults({required this.query});
+  final String query;
 
   @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: .1),
-                  borderRadius: BorderRadius.circular(14),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    return ref
+        .watch(constitutionSearchProvider(query))
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => Text('${strings.readerError} $error'),
+          data: (results) => results.isEmpty
+              ? EmptyState(
+                  icon: Icons.search_off,
+                  title: strings.noSearchResults,
+                  description: strings.searchPrompt,
+                )
+              : Column(
+                  children: [
+                    for (final result in results)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: ArticleListTile(
+                          number: result.article.number,
+                          title: result.article.title ?? result.preview,
+                          onTap: () =>
+                              context.push('/article/${result.article.number}'),
+                        ),
+                      ),
+                  ],
                 ),
-                child: Icon(
-                  Icons.account_balance_outlined,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  strings.constitution,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const Icon(
-                Icons.verified_outlined,
-                color: Color(0xFF1EB53A),
-                size: 20,
-              ),
-            ],
-          ),
-          const SizedBox(height: 17),
-          Row(
-            children: [
-              _CountMetric(value: '6', label: strings.sectionsCount),
-              _MetricDivider(
-                color: Theme.of(context).colorScheme.outlineVariant,
-              ),
-              _CountMetric(value: '27', label: strings.chaptersCount),
-              _MetricDivider(
-                color: Theme.of(context).colorScheme.outlineVariant,
-              ),
-              _CountMetric(value: '155', label: strings.articlesCount),
-            ],
-          ),
-        ],
-      ),
-    );
+        );
   }
-}
-
-class _CountMetric extends StatelessWidget {
-  const _CountMetric({required this.value, required this.label});
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MetricDivider extends StatelessWidget {
-  const _MetricDivider({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) =>
-      Container(width: 1, height: 34, color: color);
 }

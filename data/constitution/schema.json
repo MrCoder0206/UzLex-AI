@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uzlex-ai:constitution-schema:1.0",
+  "title": "UzLex AI Constitution Dataset",
+  "type": "object",
+  "required": ["schema_version", "document"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "document": { "$ref": "#/$defs/document" }
+  },
+  "$defs": {
+    "sourceRange": {
+      "type": "object",
+      "required": ["source_start_line", "source_end_line"],
+      "properties": {
+        "source_start_line": { "type": "integer", "minimum": 1 },
+        "source_end_line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "preamble": {
+      "allOf": [{ "$ref": "#/$defs/sourceRange" }],
+      "type": "object",
+      "required": ["original_heading", "text", "source_start_line", "source_end_line"],
+      "additionalProperties": false,
+      "properties": {
+        "original_heading": { "const": "MUQADDIMA" },
+        "text": { "type": "string", "minLength": 1 },
+        "source_start_line": { "type": "integer", "minimum": 1 },
+        "source_end_line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "article": {
+      "allOf": [{ "$ref": "#/$defs/sourceRange" }],
+      "type": "object",
+      "required": [
+        "id", "number", "original_heading", "text", "section_id", "chapter_id",
+        "source_start_line", "source_end_line"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^article-[0-9]{3,}$" },
+        "number": { "type": "integer", "minimum": 1 },
+        "original_heading": { "type": "string", "pattern": "^[0-9]+-modda\\.$" },
+        "text": { "type": "string" },
+        "section_id": { "type": "string", "pattern": "^section-[0-9]{2,}$" },
+        "chapter_id": {
+          "anyOf": [
+            { "type": "string", "pattern": "^chapter-[0-9]{2,}$" },
+            { "type": "null" }
+          ]
+        },
+        "source_start_line": { "type": "integer", "minimum": 1 },
+        "source_end_line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "chapter": {
+      "allOf": [{ "$ref": "#/$defs/sourceRange" }],
+      "type": "object",
+      "required": [
+        "id", "number", "title", "original_heading", "section_id", "source_start_line",
+        "source_end_line", "articles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^chapter-[0-9]{2,}$" },
+        "number": { "type": "string", "pattern": "^[IVXLCDM]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "original_heading": { "type": "string", "pattern": "^[IVXLCDM]+ bob\\. .+$" },
+        "section_id": { "type": "string", "pattern": "^section-[0-9]{2,}$" },
+        "source_start_line": { "type": "integer", "minimum": 1 },
+        "source_end_line": { "type": "integer", "minimum": 1 },
+        "articles": { "type": "array", "items": { "$ref": "#/$defs/article" } }
+      }
+    },
+    "section": {
+      "allOf": [{ "$ref": "#/$defs/sourceRange" }],
+      "type": "object",
+      "required": [
+        "id", "number", "original_number", "title", "original_heading", "source_start_line",
+        "source_end_line", "chapters", "articles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^section-[0-9]{2,}$" },
+        "number": { "type": "integer", "minimum": 1 },
+        "original_number": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "original_heading": { "type": "string", "minLength": 1 },
+        "source_start_line": { "type": "integer", "minimum": 1 },
+        "source_end_line": { "type": "integer", "minimum": 1 },
+        "chapters": { "type": "array", "items": { "$ref": "#/$defs/chapter" } },
+        "articles": { "type": "array", "items": { "$ref": "#/$defs/article" } }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "title", "language", "source_file", "source_sha256", "source_encoding",
+        "source_byte_count", "source_line_count", "source_character_count",
+        "introductory_information", "introductory_information_source_start_line",
+        "introductory_information_source_end_line", "expected_counts", "preamble", "sections"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "language": { "const": "uz-Latn" },
+        "source_file": { "type": "string", "minLength": 1 },
+        "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "source_encoding": { "const": "UTF-8" },
+        "source_byte_count": { "type": "integer", "minimum": 1 },
+        "source_line_count": { "type": "integer", "minimum": 1 },
+        "source_character_count": { "type": "integer", "minimum": 1 },
+        "introductory_information": { "type": "string", "minLength": 1 },
+        "introductory_information_source_start_line": { "type": "integer", "minimum": 1 },
+        "introductory_information_source_end_line": { "type": "integer", "minimum": 1 },
+        "expected_counts": {
+          "type": "object",
+          "required": ["sections", "chapters", "articles"],
+          "additionalProperties": false,
+          "properties": {
+            "sections": { "type": "integer", "minimum": 1 },
+            "chapters": { "type": "integer", "minimum": 0 },
+            "articles": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "preamble": { "$ref": "#/$defs/preamble" },
+        "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/section" } }
+      }
+    }
+  }
+}

@@ -17,6 +17,18 @@ uvicorn app.main:app --reload
 
 `GET http://127.0.0.1:8000/api/v1/health` health tekshiruvi. Testlar: `python -m pytest`.
 
+## Konstitutsiya datasetini yaratish
+
+Repository root’dan quyidagilarni bajaring:
+
+```bash
+python3 -m pip install -r data/constitution/requirements.txt
+python3 tools/constitution_parser.py
+python3 -m unittest discover -s tests -v
+```
+
+Parser faqat root’dagi `lex.txt`ni o‘qiydi va `data/constitution/constitution.json` hamda `validation-report.json`ni qayta yaratadi. JSON Schema `data/constitution/schema.json` orqali tekshiriladi. Parser/testlar Flutter, backend xizmatlari yoki tarmoqqa bog‘liq emas; natijalar `data/constitution/README.md`da hujjatlashtirilgan. Dataset hozircha Flutter yoki backend tomonidan import qilinmaydi.
+
 ## Android ilova
 
 ```bash

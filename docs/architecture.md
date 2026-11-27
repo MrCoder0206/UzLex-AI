@@ -34,3 +34,25 @@ Konfiguratsiya `.env` va muhit o‘zgaruvchilaridan olinadi. CORS originlari soz
 ## Aloqa
 
 Mobil klient Dio orqali `/api/v1` prefiksidan foydalanadi. Mahalliy Android emulator hostdagi backendga `http://10.0.2.2:8000` orqali murojaat qiladi; production bazaviy URL build konfiguratsiyasidan berilishi rejalashtirilgan. Haqiqiy deployment HTTPS talab qiladi.
+
+## Konstitutsiya ma’lumotlar qatlami (Phase 3)
+
+Konstitutsiyaning asl manbasi root’dagi `lex.txt`; `tools/constitution_parser.py` uni UTF-8 sifatida o‘qib, `data/constitution/constitution.json` hierarxik datasetini yaratadi. Parser sarlavha, bo‘lim, bob va modda headinglarini manba satrlaridan ajratadi, lekin modda matnidagi satrlar, tinish belgilari va Unicode apostroflarini o‘zgartirmaydi. `schema.json` strukturani belgilaydi; `validation-report.json` manba checksumini, sanog‘ini, Schema natijasini va ajratilgan separatorlardan tashqari matnning aynan qayta tiklanishini qayd etadi.
+
+```text
+lex.txt
+   |
+   v
+Constitution Parser
+   |
+   v
+Structural Validation
+   |
+   v
+constitution.json
+   |
+   +--> Future SQLite Import
+   +--> Future Backend Retrieval / RAG
+```
+
+Hozirgi bosqichda dataset yaratish va validatsiya bor. Flutter UI importi, SQLite, offline qidiruv, backend retrieval va RAG keyingi bosqichlardir; ilova ularga ulanmagan.

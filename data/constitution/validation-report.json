@@ -1,0 +1,375 @@
+{
+  "report_version": "1.0",
+  "source_audit": {
+    "source_file": "lex.txt",
+    "encoding": "UTF-8",
+    "byte_count": 102333,
+    "line_count": 890,
+    "character_count": 100845,
+    "blank_line_count": 0,
+    "body_line_count": 544,
+    "body_blank_line_count": 0,
+    "paragraph_boundary_rule": "Body line breaks are preserved as LF characters; blank body lines remain empty lines.",
+    "sha256": "ee0fe8b044efc4ca91e3e94a87d223618c8f6fbc55a7fa9af919bb46eb0c71e6",
+    "title": "OʻZBEKISTON RESPUBLIKASI KONSTITUTSIYASI",
+    "introductory_information": "Mazkur yangi tahrirdagi Oʻzbekiston Respublikasi Konstitutsiyasi 2023-yil 30-aprel kuni oʻtkazilgan Oʻzbekiston Respublikasi referendumida umumxalq ovoz berish orqali qabul qilingan.",
+    "preamble": {
+      "original_heading": "MUQADDIMA",
+      "text": "Biz, Oʻzbekistonning yagona xalqi,\ninson huquq va erkinliklariga, milliy va umuminsoniy qadriyatlarga, davlat suvereniteti prinsiplariga sodiqligimizni tantanali ravishda eʼlon qilib,\ndemokratiya, erkinlik va tenglik, ijtimoiy adolat va birdamlik gʻoyalariga sadoqatimizni namoyon qilib,\ninson, uning hayoti, erkinligi, shaʼni va qadr-qimmati oliy qadriyat hisoblanadigan insonparvar demokratik davlatni, ochiq va adolatli jamiyatni barpo etish borasida hozirgi va kelajak avlodlar oldidagi yuksak masʼuliyatimizni anglagan holda,\ndavlatchiligimiz rivojining uch ming yildan ziyod tarixiy tajribasiga, shuningdek jahon sivilizatsiyasiga beqiyos hissa qoʻshgan buyuk ajdodlarimizning ilmiy, madaniy va maʼnaviy merosiga tayanib,\nmamlakatimizning bebaho tabiiy boyliklarini koʻpaytirishga hamda hozirgi va kelajak avlodlar uchun asrab-avaylashga hamda atrof-muhit musaffoligini saqlashga astoydil ahd qilib,\nxalqaro huquqning umumeʼtirof etilgan prinsip va normalariga asoslangan holda,\nOʻzbekistonning jahon hamjamiyati, eng avvalo, qoʻshni davlatlar bilan doʻstona munosabatlarini hamkorlik, oʻzaro qoʻllab-quvvatlash, tinchlik va totuvlik asosida mustahkamlash hamda rivojlantirishga intilib,\nfuqarolarning munosib hayot kechirishini, millatlararo va konfessiyalararo totuvlikni, koʻp millatli jonajon Oʻzbekistonimizning farovonligini va gullab-yashnashini taʼminlashni maqsad qilgan holda,\nushbu Konstitutsiyani qabul qilamiz va eʼlon qilamiz.",
+      "source_start_line": 3,
+      "source_end_line": 13
+    },
+    "sections": [
+      {
+        "id": "section-01",
+        "original_heading": "BIRINCHI BOʻLIM. ASOSIY PRINSIPLAR",
+        "source_start_line": 15,
+        "chapter_count": 4,
+        "direct_article_count": 0
+      },
+      {
+        "id": "section-02",
+        "original_heading": "IKKINCHI BOʻLIM. INSON VA FUQARONING ASOSIY HUQUQLARI, ERKINLIKLARI VA BURCHLARI",
+        "source_start_line": 91,
+        "chapter_count": 7,
+        "direct_article_count": 0
+      },
+      {
+        "id": "section-03",
+        "original_heading": "UCHINCHI BOʻLIM. JAMIYAT VA SHAXS",
+        "source_start_line": 316,
+        "chapter_count": 4,
+        "direct_article_count": 0
+      },
+      {
+        "id": "section-04",
+        "original_heading": "TOʻRTINCHI BOʻLIM. MAʼMURIY-HUDUDIY VA DAVLAT TUZILISHI",
+        "source_start_line": 396,
+        "chapter_count": 2,
+        "direct_article_count": 0
+      },
+      {
+        "id": "section-05",
+        "original_heading": "BESHINCHI BOʻLIM. DAVLAT HOKIMIYATINING TASHKIL ETILISHI",
+        "source_start_line": 426,
+        "chapter_count": 10,
+        "direct_article_count": 0
+      },
+      {
+        "id": "section-06",
+        "original_heading": "OLTINCHI BOʻLIM. KONSTITUTSIYANI OʻZGARTIRISH TARTIBI",
+        "source_start_line": 883,
+        "chapter_count": 0,
+        "direct_article_count": 2
+      }
+    ],
+    "chapters": [
+      {
+        "id": "chapter-01",
+        "number": "I",
+        "original_heading": "I bob. Davlat suvereniteti",
+        "section_id": "section-01",
+        "source_start_line": 16,
+        "article_count": 6
+      },
+      {
+        "id": "chapter-02",
+        "number": "II",
+        "original_heading": "II bob. Xalq hokimiyatchiligi",
+        "section_id": "section-01",
+        "source_start_line": 39,
+        "article_count": 8
+      },
+      {
+        "id": "chapter-03",
+        "number": "III",
+        "original_heading": "III bob. Konstitutsiya va qonunning ustunligi",
+        "section_id": "section-01",
+        "source_start_line": 70,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-04",
+        "number": "IV",
+        "original_heading": "IV bob. Tashqi siyosat",
+        "section_id": "section-01",
+        "source_start_line": 82,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-05",
+        "number": "V",
+        "original_heading": "V bob. Umumiy qoidalar",
+        "section_id": "section-02",
+        "source_start_line": 92,
+        "article_count": 3
+      },
+      {
+        "id": "chapter-06",
+        "number": "VI",
+        "original_heading": "VI bob. Fuqarolik",
+        "section_id": "section-02",
+        "source_start_line": 110,
+        "article_count": 3
+      },
+      {
+        "id": "chapter-07",
+        "number": "VII",
+        "original_heading": "VII bob. Shaxsiy huquq va erkinliklar",
+        "section_id": "section-02",
+        "source_start_line": 125,
+        "article_count": 11
+      },
+      {
+        "id": "chapter-08",
+        "number": "VIII",
+        "original_heading": "VIII bob. Siyosiy huquqlar",
+        "section_id": "section-02",
+        "source_start_line": 185,
+        "article_count": 5
+      },
+      {
+        "id": "chapter-09",
+        "number": "IX",
+        "original_heading": "IX bob. Iqtisodiy, ijtimoiy, madaniy va ekologik huquqlar",
+        "section_id": "section-02",
+        "source_start_line": 205,
+        "article_count": 13
+      },
+      {
+        "id": "chapter-10",
+        "number": "X",
+        "original_heading": "X bob. Inson hamda fuqaroning huquq va erkinliklari kafolatlari",
+        "section_id": "section-02",
+        "source_start_line": 270,
+        "article_count": 5
+      },
+      {
+        "id": "chapter-11",
+        "number": "XI",
+        "original_heading": "XI bob. Fuqarolarning burchlari",
+        "section_id": "section-02",
+        "source_start_line": 295,
+        "article_count": 6
+      },
+      {
+        "id": "chapter-12",
+        "number": "XII",
+        "original_heading": "XII bob. Jamiyatning iqtisodiy negizlari",
+        "section_id": "section-03",
+        "source_start_line": 317,
+        "article_count": 4
+      },
+      {
+        "id": "chapter-13",
+        "number": "XIII",
+        "original_heading": "XIII bob. Fuqarolik jamiyati institutlari",
+        "section_id": "section-03",
+        "source_start_line": 336,
+        "article_count": 7
+      },
+      {
+        "id": "chapter-14",
+        "number": "XIV",
+        "original_heading": "XIV bob. Oila, bolalar va yoshlar",
+        "section_id": "section-03",
+        "source_start_line": 363,
+        "article_count": 5
+      },
+      {
+        "id": "chapter-15",
+        "number": "XV",
+        "original_heading": "XV bob. Ommaviy axborot vositalari",
+        "section_id": "section-03",
+        "source_start_line": 386,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-16",
+        "number": "XVI",
+        "original_heading": "XVI bob. Oʻzbekiston Respublikasining maʼmuriy-hududiy tuzilishi",
+        "section_id": "section-04",
+        "source_start_line": 397,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-17",
+        "number": "XVII",
+        "original_heading": "XVII bob. Qoraqalpogʻiston Respublikasi",
+        "section_id": "section-04",
+        "source_start_line": 404,
+        "article_count": 6
+      },
+      {
+        "id": "chapter-18",
+        "number": "XVIII",
+        "original_heading": "XVIII bob. Oʻzbekiston Respublikasi Oliy Majlisi",
+        "section_id": "section-05",
+        "source_start_line": 427,
+        "article_count": 14
+      },
+      {
+        "id": "chapter-19",
+        "number": "XIX",
+        "original_heading": "XIX bob. Oʻzbekiston Respublikasining Prezidenti",
+        "section_id": "section-05",
+        "source_start_line": 585,
+        "article_count": 9
+      },
+      {
+        "id": "chapter-20",
+        "number": "XX",
+        "original_heading": "XX bob. Oʻzbekiston Respublikasi Vazirlar Mahkamasi",
+        "section_id": "section-05",
+        "source_start_line": 646,
+        "article_count": 6
+      },
+      {
+        "id": "chapter-21",
+        "number": "XXI",
+        "original_heading": "XXI bob. Mahalliy davlat hokimiyati asoslari. Fuqarolarning oʻzini oʻzi boshqarish organlari",
+        "section_id": "section-05",
+        "source_start_line": 694,
+        "article_count": 8
+      },
+      {
+        "id": "chapter-22",
+        "number": "XXII",
+        "original_heading": "XXII bob. Saylov tizimi",
+        "section_id": "section-05",
+        "source_start_line": 740,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-23",
+        "number": "XXIII",
+        "original_heading": "XXIII bob. Sud hokimiyati",
+        "section_id": "section-05",
+        "source_start_line": 757,
+        "article_count": 11
+      },
+      {
+        "id": "chapter-24",
+        "number": "XXIV",
+        "original_heading": "XXIV bob. Advokatura",
+        "section_id": "section-05",
+        "source_start_line": 819,
+        "article_count": 2
+      },
+      {
+        "id": "chapter-25",
+        "number": "XXV",
+        "original_heading": "XXV bob. Prokuratura",
+        "section_id": "section-05",
+        "source_start_line": 830,
+        "article_count": 4
+      },
+      {
+        "id": "chapter-26",
+        "number": "XXVI",
+        "original_heading": "XXVI bob. Moliya, pul va bank tizimi",
+        "section_id": "section-05",
+        "source_start_line": 850,
+        "article_count": 5
+      },
+      {
+        "id": "chapter-27",
+        "number": "XXVII",
+        "original_heading": "XXVII bob. Mudofaa va xavfsizlik",
+        "section_id": "section-05",
+        "source_start_line": 875,
+        "article_count": 2
+      }
+    ],
+    "article_heading_count": 155,
+    "separator_count": 155,
+    "special_numbering": [
+      {
+        "pattern": "24¹)",
+        "article_id": "article-109",
+        "source_line": 627
+      }
+    ],
+    "apostrophe_and_unicode_counts": {
+      "ʻ": 1243,
+      "ʼ": 204,
+      "¹": 1,
+      "—": 14,
+      "“": 3,
+      "”": 3
+    },
+    "blank_lines_outside_content": [],
+    "structural_notes": [
+      "The sixth section contains articles 154 and 155 directly and has no chapter heading.",
+      "The source has no trailing separator after article 155.",
+      "Article headings are recognized only as anchored N-modda. lines; internal 24¹) remains article text."
+    ]
+  },
+  "validation": {
+    "success": true,
+    "source_sha256": "ee0fe8b044efc4ca91e3e94a87d223618c8f6fbc55a7fa9af919bb46eb0c71e6",
+    "dataset_sha256": "4f7c27844985bc6fb7d0800668bea3b6b5945bcc4cc65157281ef03dda7af265",
+    "counts": {
+      "sections": 6,
+      "chapters": 27,
+      "articles": 155
+    },
+    "expected_counts": {
+      "sections": 6,
+      "chapters": 27,
+      "articles": 155
+    },
+    "missing_chapter_numbers": [],
+    "duplicate_chapter_numbers": [],
+    "chapter_numbering_contiguous": true,
+    "section_numbering_contiguous": true,
+    "missing_article_numbers": [],
+    "missing_article_count": 0,
+    "duplicate_article_numbers": [],
+    "duplicate_article_count": 0,
+    "duplicate_article_locations": [],
+    "empty_article_ids": [],
+    "empty_article_count": 0,
+    "empty_article_locations": [],
+    "structural_warnings": [],
+    "structural_warning_count": 0,
+    "schema_valid": true,
+    "source_integrity": {
+      "verified": true,
+      "comparison_scope": "All decoded source lines except structural ----- separator lines; line-ending bytes excluded.",
+      "source_non_separator_line_count": 735,
+      "reconstructed_line_count": 735,
+      "first_mismatch_index": null
+    },
+    "numbering_contiguous": true,
+    "section_order": [
+      "BIRINCHI BOʻLIM. ASOSIY PRINSIPLAR",
+      "IKKINCHI BOʻLIM. INSON VA FUQARONING ASOSIY HUQUQLARI, ERKINLIKLARI VA BURCHLARI",
+      "UCHINCHI BOʻLIM. JAMIYAT VA SHAXS",
+      "TOʻRTINCHI BOʻLIM. MAʼMURIY-HUDUDIY VA DAVLAT TUZILISHI",
+      "BESHINCHI BOʻLIM. DAVLAT HOKIMIYATINING TASHKIL ETILISHI",
+      "OLTINCHI BOʻLIM. KONSTITUTSIYANI OʻZGARTIRISH TARTIBI"
+    ],
+    "chapterless_sections": [
+      "section-06"
+    ],
+    "separator_count": 155,
+    "special_numbering": [
+      {
+        "pattern": "24¹)",
+        "article_id": "article-109",
+        "source_line": 627
+      }
+    ],
+    "unicode_preservation": {
+      "ʻ": 1243,
+      "ʼ": 204,
+      "¹": 1,
+      "—": 14,
+      "“": 3,
+      "”": 3
+    },
+    "unattached_blank_line_numbers": [],
+    "schema_errors": []
+  }
+}

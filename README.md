@@ -38,9 +38,15 @@ Captured from the running app on a Redmi Note 12. Screens show the current appli
 
 UzLex AI uses hybrid RAG retrieval to find relevant constitutional articles with exact article lookup, BM25 keyword search, and dense vector search. Gemini generates answers grounded in the retrieved text, and the app displays the constitutional source alongside each answer.
 
-Live response from the Android app on a Redmi Note 12. The source card identifies Article 25.
+Three real responses captured from the Android app on a Redmi Note 12. Each answer shows its retrieved constitutional source.
 
-![UzLex AI RAG chat answer with its Article 25 source card](docs/screenshots/ai-chat-answer.png)
+<p align="center">
+  <img src="docs/screenshots/ai-chat-answer.png" width="230" alt="UzLex AI answer about the right to life, sourced to Article 25" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/ai-chat-answer-26.png" width="230" alt="UzLex AI answer about dignity and personal inviolability, sourced to Article 26" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/ai-chat-answer-28.png" width="230" alt="UzLex AI answer about the presumption of innocence, sourced to Article 28" />
+</p>
 
 ## Features
 

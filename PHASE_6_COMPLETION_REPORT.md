@@ -1,5 +1,7 @@
 # PHASE 6 COMPLETION REPORT — Flutter ↔ FastAPI Integration, Real AI Assistant va Constitution Sources Navigation
 
+> Historical implementation report. Environment-specific device addresses and identifiers have been removed; current verification is in `docs/TESTING.md`.
+
 **Loyiha:** UzLex AI  
 **Bosqich:** Phase 6 (Flutter ↔ FastAPI Integration)  
 **Holat:** Yakunlandi ✅  
@@ -122,10 +124,10 @@ AssistantScreen
 
 ## 7. Build va Redmi Note 12 natijasi
 
-- **Build buyrug‘i:** `flutter build apk --debug --dart-define=API_BASE_URL=http://10.104.18.111:8000`
+- **Build buyrug‘i:** `flutter build apk --debug --dart-define=API_BASE_URL=http://<LAN_IP>:8000`
 - **APK path:** `mobile/build/app/outputs/flutter-apk/app-debug.apk`
 - **APK hajmi:** `192 MB` (192M)
-- **Redmi Note 12 (`91b7752c`):**
+- **Redmi Note 12:**
   - `adb install -r` muvaffaqiyatli (`Success`).
   - Ilova qurilmada ishga tushirildi (`pidof uz.uzlex.ai` → `10853`).
   - **Cheklov:** Qurilma ekranida qo‘lda barcha UI ssenariylarni (jonli chat yuborish, manba bosish, internetni uzib tekshirish) bosib ko‘rish interaktiv tarzda bajarilmadi; jonli chatni telefonda tekshirish uchun kompyuterda `backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000` ishga tushirilishi kerak.

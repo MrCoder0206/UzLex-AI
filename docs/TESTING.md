@@ -1,14 +1,17 @@
-# Test and QA results
+# Testing and verification
+
+Commands below were run during the 2026-12-13 GitHub preparation session. They describe local checks, not hosted CI.
 
 ## Backend
 
-Run from `backend/`:
+Run from the repository root:
 
 ```bash
+cd backend
 ./.venv/bin/python -m pytest -q
 ```
 
-Latest Phase 8 run: **29 passed, 0 failed**, with one upstream ChromaDB/Python deprecation warning. Tests cover FastAPI health, chat request validation and error responses, article detail and search, Constitution loading, retrieval, hybrid RAG and vector-store behavior. A live local API smoke check also returned HTTP 200 for `/api/v1/health`, `/api/v1/articles/search?q=ta%27lim`, `/api/v1/articles/25`, and a Gemini-backed `/api/v1/chat`; an empty chat message returned HTTP 422. On startup, the service loaded all 155 articles, reused all 155 Chroma vectors, and made zero embedding API calls. Gemini generation returned HTTP 200.
+Result: **49 passed, 1 skipped**. Coverage includes API health/readiness and validation, article search/detail, corpus parsing/loading, BM25 and hybrid retrieval, Gemini/RAG behavior, and vector-store logic. One upstream ChromaDB/Python deprecation warning was reported.
 
 ## Flutter
 
@@ -16,17 +19,21 @@ Run from `mobile/`:
 
 ```bash
 flutter pub get --offline
-dart format --output=none --set-exit-if-changed .
+python3 tool/patch_l10n_delegates.py
 flutter analyze
 flutter test
+flutter build apk --debug
 ```
 
-Latest Phase 8 run with Flutter 3.50.1 / Dart 3.14.0: offline dependency resolution succeeded; format checked 53 files with no changes; **23 Flutter tests passed**. `flutter analyze` reports two info-level deprecation notices in generated `lib/l10n/app_localizations.dart` and exits nonzero under this SDK; it reports no errors or warnings. The notices concern Flutter's generated localization delegates.
+Results: offline dependency resolution succeeded, the generated localization delegate patch applied, analyzer reported **no issues**, **23 Flutter tests passed**, and a debug APK built. Flutter warned that the current Gradle/Android Gradle Plugin versions will need attention in a future Flutter release and that Kotlin Gradle Plugin migration will eventually be required. Dependency versions were not upgraded for this presentation task.
 
-## Android
-
-A debug APK was built with the Android SDK and JDK available in this environment. Its path and size are recorded in `PHASE_8_FINAL_REPORT.md`. The user separately confirmed that primary app functions worked on their Android phone; this is user-reported device QA, not a device run performed by this audit. Release APK creation was withheld because this checkout has no production HTTPS API domain and no release keystore/signing properties.
+The debug APK was installed on a connected Redmi Note 12 and UzLex AI launched. The custom launcher icon was visible in the Android launcher. Device screenshots of the app screens are in `docs/screenshots/`.
 
 ## Docker
 
-`docker compose config --quiet` validates the Compose file. Docker daemon and registry access are required to build and run the image. The backend image must include `data/constitution/constitution.json` at `/data/constitution/constitution.json`; ChromaDB must be mounted at `/data/chroma` using the `uzlex_chroma` named volume. See the final report for the actual build and container results.
+`docker compose config --quiet` passed. A container image build completed in the preceding production-readiness session, before the final HTTPS-origin validation refinement in `backend/app/core/config.py`; the image was not rebuilt after that small configuration change. This is a local check, not a hosted deployment.
+
+## Limits of these checks
+
+- Gemini credentials were not configured for the test run, so live Gemini chat and a production-ready response screenshot were not re-verified during this session. Unit and integration tests use mocks for upstream generation where appropriate.
+- The project has no cloud deployment target configured; no cloud deployment was attempted.

@@ -103,7 +103,7 @@ python -m evaluation.evaluate_retrieval
 | `APP_NAME` | `UzLex AI API` | Servis nomi |
 | `APP_VERSION` | `1.0.0` | API versiyasi |
 | `API_V1_PREFIX` | `/api/v1` | Barcha endpointlar prefiksi |
-| `ALLOWED_ORIGINS` | `http://localhost,http://127.0.0.1` | CORS ruxsat etilgan originlar (vergul bilan) |
+| `ALLOWED_ORIGINS` | `http://localhost,http://127.0.0.1` | CORS ruxsat etilgan originlar (vergul bilan); production HTTPS origin talab qiladi |
 | `GEMINI_API_KEY` | *(boʻsh)* | Google Gemini API kaliti (faqat `.env` da saqlanadi) |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Foydalaniladigan Gemini modeli |
 | `GEMINI_EMBEDDING_MODEL` | `gemini-embedding-001` | Embedding modeli nomi |
@@ -125,7 +125,7 @@ python -m evaluation.evaluate_retrieval
 ## 4. API Endpointlar
 
 ### `GET /api/v1/health`
-Servis holatini tekshiradi.
+Process liveness tekshiruvi. AI/Gemini tayyorligini kafolatlamaydi.
 ```json
 {
   "status": "ok",
@@ -133,6 +133,9 @@ Servis holatini tekshiradi.
   "version": "1.0.0"
 }
 ```
+
+### `GET /api/v1/ready`
+Traffic router va Docker healthcheck uchun corpus hamda RAG tayyorligini tekshiradi. Barcha zarur komponentlar mavjud bo‘lsa `200` (`status: "ready"`), aks holda `503` (`status: "not_ready"`) qaytaradi. Javobda `components` holatlari va yuklangan moddalar soni bor.
 
 ### `POST /api/v1/chat`
 Foydalanuvchi savoliga Konstitutsiya asosida RAG javobi qaytaradi.

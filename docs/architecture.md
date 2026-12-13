@@ -1,58 +1,56 @@
-# UzLex AI arxitekturasi
+# Architecture
 
-## Umumiy ko‘rinish
+UzLex AI is a Flutter Android client backed by a FastAPI service. Reading and saving constitutional content is local-first; AI question answering uses the backend and Google Gemini.
+
+## System overview
 
 ```mermaid
 flowchart LR
-  Mobile[Flutter Android ilovasi] -->|HTTPS, /api/v1| API[FastAPI]
-  Mobile --> Local[(SQLite: offline Constitution reader)]
-  Mobile --> Settings[Riverpod: joriy ishga tushirishdagi UI sozlamalari]
-  API --> Services[Services]
-  Services -. kelajakdagi retrieval .-> Corpus[(Konstitutsiya korpusi / SQLite FTS5)]
-  Services -. kelajakdagi generatsiya .-> Gemini[Gemini API]
+  subgraph Android[Flutter Android application]
+    UI[Reader, search, assistant]
+    JSON[Bundled Constitution JSON]
+    DB[(SQLite<br/>sections, chapters, articles, bookmarks, conversations, messages)]
+    Prefs[(SharedPreferences<br/>locale and theme)]
+    JSON -->|validated import| DB
+    UI <--> DB
+    UI <--> Prefs
+  end
+
+  UI -->|Dio REST client| API[FastAPI /api/v1]
+  API --> Exact[Exact article lookup]
+  API --> BM25[BM25 index]
+  API --> Emb[Gemini Embeddings]
+  Emb --> Chroma[(Persistent ChromaDB)]
+  Exact --> RRF[Reciprocal Rank Fusion]
+  BM25 --> RRF
+  Chroma --> RRF
+  RRF --> Gen[Gemini answer generation]
+  Gen --> API
+  API -->|answer and backend-selected sources| UI
+  UI -->|source tap opens article number| DB
 ```
 
-## Mobile qatlamlari
+## Mobile client
 
-- `app/`: Material 3 app shell, GoRouter marshrutlari va rang/typography mavzulari.
-- `core/`: API manzili, Dio client, xatoliklar, SQLite boshlang‘ich abstraksiyasi va umumiy vositalar.
-- `features/`: `assistant`, `constitution`, `saved`, `settings` mustaqil feature’lari. Har birida keyinchalik presentation/application/data/domain qatlamlari zaruratga qarab qo‘shiladi.
-- `assets/`: rasm, ikonka va shriftlar uchun kataloglar.
+- `mobile/lib/app/` contains the Material 3 app, navigation shell, and routes.
+- `mobile/lib/features/` contains Constitution, assistant, saved content, and settings features.
+- The bundled `mobile/assets/data/constitution/constitution.json` is validated and imported into SQLite on first use. Reader navigation, local search, bookmarks, saved AI answers, and conversation history use the device database.
+- Theme and locale preferences use SharedPreferences. Uzbek, Russian, and English localize the interface; the bundled Constitution text is Uzbek.
+- `API_BASE_URL` is a build-time Dart define. Android emulator builds default to `http://10.0.2.2:8000`; release builds require an HTTPS domain.
 
-GoRouter `StatefulShellRoute.indexedStack` orqali to‘rtta bo‘lim holatini tablar orasida saqlaydi. Riverpod mavzu va tilni ishga tushirish davomida boshqaradi; bu tanlovlar hozircha diskka yozilmaydi. Chat savollari faqat xotirada ko‘rsatiladi, serverga yuborilmaydi. Konstitutsiya JSON’i ilova asseti sifatida bir marta SQLite’ga tranzaksiyada import qilinadi. `ConstitutionRepository` barcha SQLite so‘rovlarini, lokal matn qidiruvini va modda saqlashni boshqaradi; `LocalDatabase` schema migratsiyalari va foreign keylarni yoqadi. Saqlangan moddalar DB qayta ochilganda qoladi.
+## Backend and retrieval
 
-## Backend qatlamlari
+The FastAPI lifespan loads and validates the corpus, builds the BM25 index, initializes Gemini and the embedding service, and synchronizes article vectors to ChromaDB. Unchanged article vectors are reused by content hash. Chat retrieval combines exact article-number lookup, BM25 candidates, and dense vector candidates using Reciprocal Rank Fusion. Retrieved article records are the only source of response citations; Gemini generates the answer using that retrieved context.
 
-- `api/v1`: versiyalangan HTTP yo‘llari; hozircha faqat health endpoint.
-- `schemas`: Pydantic javob modellari.
-- `core`: Pydantic Settings, logging va xavfsiz xatolik asoslari.
-- `services`: biznes logikasi uchun joy.
-- `repositories`: keyingi ma’lumot manbalari uchun joy; hozir DB ulanishi yo‘q.
+The backend also provides article search and detail endpoints. The offline reader does not depend on it. Production startup requires a Gemini key and explicit HTTPS CORS origins. `/api/v1/health` checks process liveness; `/api/v1/ready` reports whether the corpus and AI pipeline are ready.
 
-Konfiguratsiya `.env` va muhit o‘zgaruvchilaridan olinadi. CORS originlari sozlanadi. Gemini kaliti backendda qoladi. Keyin RAG pipeline `services/` ichida, ingestion vositalari alohida backend modulida, SQLite FTS5 indeksi repository/data qatlamida qo‘shilishi mumkin. `lex.txt` asl korpus manbai sifatida saqlanadi va 1-bosqichda o‘qib o‘zgartirilmaydi.
+## Constitution data flow
 
-## Aloqa
+`lex.txt` is the original source. `tools/constitution_parser.py` generates the validated structured dataset under `data/constitution/`. The mobile copy under `mobile/assets/data/constitution/` packages the same JSON for offline use. Both copies are required; keep them synchronized when the source dataset changes. This repository's preparation changes do not alter either Constitution dataset or the protected source/specification files.
 
-Mobil klient Dio orqali `/api/v1` prefiksidan foydalanadi. Mahalliy Android emulator hostdagi backendga `http://10.0.2.2:8000` orqali murojaat qiladi; production bazaviy URL build konfiguratsiyasidan berilishi rejalashtirilgan. Haqiqiy deployment HTTPS talab qiladi.
+## Runtime boundaries
 
-## Konstitutsiya ma’lumotlar qatlami (Phase 3)
-
-Konstitutsiyaning asl manbasi root’dagi `lex.txt`; `tools/constitution_parser.py` uni UTF-8 sifatida o‘qib, `data/constitution/constitution.json` hierarxik datasetini yaratadi. Parser sarlavha, bo‘lim, bob va modda headinglarini manba satrlaridan ajratadi, lekin modda matnidagi satrlar, tinish belgilari va Unicode apostroflarini o‘zgartirmaydi. `schema.json` strukturani belgilaydi; `validation-report.json` manba checksumini, sanog‘ini, Schema natijasini va ajratilgan separatorlardan tashqari matnning aynan qayta tiklanishini qayd etadi.
-
-```text
-lex.txt
-   |
-   v
-Constitution Parser
-   |
-   v
-Structural Validation
-   |
-   v
-constitution.json
-   |
-   +--> Future SQLite Import
-   +--> Future Backend Retrieval / RAG
-```
-
-Phase 3 parseri JSON datasetni yaratadi va manba checksumini/strukturasini tekshiradi. Phase 4 mobil ilovasi ayni JSON’ni SQLite’ga olib kiradi, bo‘lim/bob/moddalarni ko‘rsatadi, SQLite orqali kalit so‘z yoki modda raqami bilan lokal qidiradi va bookmarklarni saqlaydi. Backend retrieval va RAG bu reader’dan mustaqil, hozir ulanmagan.
+- SQLite and SharedPreferences data remain on the device.
+- Gemini credentials remain on the backend; they are never embedded in the mobile client.
+- ChromaDB persists at the configured `CHROMA_PERSIST_DIR`; Docker Compose mounts a named volume.
+- The current chat rate limiter is process-local. A multi-replica deployment needs a shared rate limit store or edge proxy policy.

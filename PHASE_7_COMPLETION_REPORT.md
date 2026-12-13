@@ -1,5 +1,7 @@
 # PHASE 7 COMPLETION REPORT — Comprehensive Testing, End-to-End QA, Bug Fixes and Final Stabilization
 
+> Historical QA report. Device identifiers and environment-specific addresses have been removed; current verification is in `docs/TESTING.md`.
+
 **Loyiha:** UzLex AI  
 **Bosqich:** Phase 7 (QA, Bug Fixes & Final Stabilization)  
 **Holat:** Yakunlandi ✅ *(real qurilmada interaktiv bosib tekshirish bo‘yicha izoh 7-bo‘limda)*
@@ -74,8 +76,8 @@
 
 ## 7. Redmi Note 12 test natijalari
 
-- Qurilma ADB orqali aniqlandi: `91b7752c device`.
-- Debug APK (`API_BASE_URL=http://10.104.18.111:8000`) qurilmaga muvaffaqiyatli o‘rnatildi (`Success`) va ishga tushirildi.
+- Redmi Note 12 ADB orqali aniqlandi.
+- Debug APK (`API_BASE_URL=http://<LAN_IP>:8000`) qurilmaga muvaffaqiyatli o‘rnatildi (`Success`) va ishga tushirildi.
 - **Cheklov:** Qurilma ekranida qo‘lda teginib barcha UI ssenariylarni bosib o‘tish interaktiv tarzda bajarilmadi.
 
 ---
@@ -113,7 +115,7 @@
 | `cd mobile && dart format --set-exit-if-changed .` | **0 changed** (51 files) |
 | `cd mobile && flutter analyze` | **No issues found!** |
 | `cd mobile && flutter test` | **23/23 passed** |
-| `cd mobile && flutter build apk --debug --dart-define=API_BASE_URL=http://10.104.18.111:8000` | **Success** (25.4s) |
+| `cd mobile && flutter build apk --debug --dart-define=API_BASE_URL=http://<LAN_IP>:8000` | **Success** (25.4s) |
 
 ---
 

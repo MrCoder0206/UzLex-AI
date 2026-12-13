@@ -3,6 +3,8 @@
 **Date:** 2026-11-27  
 **Scope:** Complete pre-release audit of Flutter mobile app (`mobile/`), FastAPI backend (`backend/`), Hybrid RAG pipeline, persistence, security, and deployment readiness.
 
+> Historical checkpoint: several findings below were resolved after this audit. Its test counts, environment notes, and open issue table are not current verification; use [TESTING.md](TESTING.md) and the current source tree for release status.
+
 ---
 
 ## 1. Verification Update (2026-11-27)
@@ -37,7 +39,7 @@
 | **AUD-06** | Android Release | `build.gradle` has no `key.properties`-based release signing configuration; `AndroidManifest.xml` uses `@android:drawable/sym_def_app_icon` and lacks explicit release cleartext hardening. | **High** |
 | **AUD-07** | Mobile / Settings | `AppSettingsController` does not persist theme/locale via `shared_preferences` despite `shared_preferences` being in `pubspec.yaml`; Settings displays `temporaryState` notice. | **Medium** |
 | **AUD-08** | Mobile / Analyze | `flutter analyze` reports 2 deprecation info notices in `lib/l10n/app_localizations.dart`. | **Low** |
-| **AUD-09** | Documentation | Missing `docs/SETUP.md`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md`, and `docs/PHASE_8_FINAL_REPORT.md`. | **Medium** |
+| **AUD-09** | Documentation | Several setup and verification documents were incomplete at the time of the audit. | **Medium** |
 
 ---
 
@@ -79,14 +81,14 @@ Measured on the current checkout using `pytest -vv -s -o log_cli=true --log-cli-
 ## 7. Flutter and Android Verification Update (2026-11-27)
 
 - The Flutter SDK copy at `/tmp/uzlex-flutter` works when `HOME` points to a writable temporary directory. Original SDK was left untouched.
-- Pub DNS is unavailable in this environment. Offline `flutter pub get` succeeded using the existing `/home/shahboz/.pub-cache`; no dependency versions were changed.
+- Pub DNS was unavailable in the audit environment. Offline `flutter pub get` succeeded from the local package cache; no dependency versions were changed.
 - Dart format check passed for all 53 Dart files. Flutter analyze exited successfully with two informational generated-localization deprecation notices and no errors. Flutter tests passed **23/23**.
-- Android SDK was present at `/home/shahboz/Android/Sdk` but not initially exposed via environment variables. With `ANDROID_HOME` / `ANDROID_SDK_ROOT`, Flutter recognized SDK platforms 35/36/37 and Build Tools 36.0.0; licenses are accepted. ADB discovery cannot start its daemon inside the sandbox due to socket permission restrictions.
-- Android release config requires `API_BASE_URL` in release mode, sets `usesCleartextTraffic=false`, and uses optional ignored `key.properties`. No production URL or signing key is configured. No verified new APK build result exists; the pre-existing debug APK was not treated as a build result for this verification.
+- Android SDK was present but not initially exposed via environment variables. With `ANDROID_HOME` / `ANDROID_SDK_ROOT`, Flutter recognized SDK platforms 35/36/37 and Build Tools 36.0.0; licenses are accepted. ADB discovery could not start its daemon inside that sandbox.
+- Android release config requires `API_BASE_URL` in release mode, sets `usesCleartextTraffic=false`, and uses optional ignored `key.properties`. No production URL or signing key was configured at the time. No new APK build result was recorded in that audit section.
 - Network failures to Pub, Google storage and Maven remain external environment blockers for clean dependency/Gradle downloads.
 
 ## 8. Finalization recheck (2026-11-27)
 
 The earlier checklist is historical; the current verification supersedes its claims. Backend pytest passes **29/29**. A local HTTP smoke run returned 200 for health, article search, article detail, and one real Gemini-backed chat, and 422 for an invalid empty-message request. Startup loaded all 155 corpus articles and reused all 155 persisted Chroma embeddings without embedding API calls. Production OpenAPI docs are disabled, request logging and the configured chat rate limiter are now registered, and rate limiting no longer trusts raw client-supplied `X-Forwarded-For` values. Docker Compose YAML validation succeeds. The backend image recipe now includes the protected Constitution dataset at the absolute path the container loader resolves.
 
-Flutter offline dependency resolution, formatting and 23 tests pass. The analyzer currently exits nonzero due only to two info-level deprecations in generated localization code. A debug APK was built during finalization; see `PHASE_8_FINAL_REPORT.md` for its exact path and size. No production URL or release signing material is configured, so no release APK was made. Docker image/Compose runtime results are recorded in the final report.
+Flutter offline dependency resolution, formatting, and 23 tests passed in that historical finalization. The analyzer reported two info-level generated-localization deprecations at that time. For current checks and their exact scope, see [TESTING.md](TESTING.md).

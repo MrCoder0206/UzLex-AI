@@ -34,6 +34,14 @@ Captured from the running app on a Redmi Note 12. Screens show the current appli
   <img src="docs/screenshots/article-detail.png" width="230" alt="Constitution article 44 detail screen" />
 </p>
 
+## AI-Powered Legal Question Answering
+
+UzLex AI uses hybrid RAG retrieval to find relevant constitutional articles with exact article lookup, BM25 keyword search, and dense vector search. Gemini generates answers grounded in the retrieved text, and the app displays the constitutional source alongside each answer.
+
+Live response from the Android app on a Redmi Note 12. The source card identifies Article 25.
+
+![UzLex AI RAG chat answer with its Article 25 source card](docs/screenshots/ai-chat-answer.png)
+
 ## Features
 
 - Read the Constitution offline by section, chapter, and article.

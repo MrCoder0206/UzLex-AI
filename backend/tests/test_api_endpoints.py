@@ -26,6 +26,15 @@ def test_health_endpoint(client: TestClient) -> None:
     assert res.json()["status"] == "ok"
 
 
+def test_readiness_endpoint_reports_loaded_dependencies(client: TestClient) -> None:
+    res = client.get("/api/v1/ready")
+    body = res.json()
+    assert body["article_count"] == 155
+    is_ready = all(body["components"].values())
+    assert body["status"] == ("ready" if is_ready else "not_ready")
+    assert res.status_code == (200 if is_ready else 503)
+
+
 def test_article_detail_and_search(client: TestClient) -> None:
     # Detail
     res = client.get("/api/v1/articles/25")

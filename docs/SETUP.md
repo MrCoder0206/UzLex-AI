@@ -39,10 +39,13 @@ Android emulator default debug API hosti `http://10.0.2.2:8000`; qurilma uchun `
 docker compose config --quiet
 docker compose up --build -d
 curl http://127.0.0.1:8000/api/v1/health
+curl --fail http://127.0.0.1:8000/api/v1/ready
 docker compose down
 ```
 
-Production uchun `ALLOWED_ORIGINS` ni haqiqiy frontend originlariga sozlang. Chat rate limiter bitta backend jarayonining xotirasida ishlaydi; ko‘p replica ishlatilsa, reverse proxy yoki umumiy rate-limit ombori kerak.
+`/api/v1/health` process liveness, `/api/v1/ready` esa korpus, Gemini, embedding, ChromaDB va RAG tayyorligini tekshiradi. Production uchun `ALLOWED_ORIGINS` ni haqiqiy frontend originlariga va `GEMINI_API_KEY` ni secret manager orqali sozlang. Chat rate limiter bitta backend jarayonining xotirasida ishlaydi; hozirgi deployment bitta API replikasi uchun. Ko‘p replica ishlatishdan oldin umumiy Redis yoki edge proxy rate limit sozlang.
+
+Docker image root bo‘lmagan `appuser` bilan ishlaydi va ChromaDB ma’lumotlarini named volume’da saqlaydi. TLS va internetga ochiq trafikni reverse proxy/load balancer orqali uzating; port 8000 ni to‘g‘ridan-to‘g‘ri internetga ochmang. Zaxira nusxalariga `uzlex_chroma` volume’ini qo‘shing.
 
 ## Android release
 

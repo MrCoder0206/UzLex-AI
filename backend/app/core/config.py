@@ -1,7 +1,9 @@
 """Environment-based application configuration."""
 
 from functools import lru_cache
+from urllib.parse import urlparse
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -34,6 +36,36 @@ class Settings(BaseSettings):
         case_sensitive=False,
         extra="ignore",
     )
+
+    @model_validator(mode="after")
+    def validate_runtime_settings(self) -> "Settings":
+        if self.app_env.lower() == "production":
+            if not self.gemini_api_key.strip():
+                raise ValueError("GEMINI_API_KEY is required in production")
+            if not self.cors_origins or "*" in self.cors_origins:
+                raise ValueError(
+                    "Production ALLOWED_ORIGINS must list explicit trusted origins"
+                )
+            for origin in self.cors_origins:
+                parsed = urlparse(origin)
+                if (
+                    parsed.scheme != "https"
+                    or not parsed.netloc
+                    or parsed.username
+                    or parsed.password
+                    or parsed.path
+                    or parsed.query
+                    or parsed.fragment
+                ):
+                    raise ValueError(
+                        "Production ALLOWED_ORIGINS must contain HTTPS origins "
+                        "without paths, queries, or fragments"
+                    )
+        if self.rate_limit_chat_per_minute < 0:
+            raise ValueError("RATE_LIMIT_CHAT_PER_MINUTE cannot be negative")
+        if self.max_question_length < 1:
+            raise ValueError("MAX_QUESTION_LENGTH must be positive")
+        return self
 
     @property
     def cors_origins(self) -> list[str]:
